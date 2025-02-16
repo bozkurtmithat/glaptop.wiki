@@ -24,7 +24,7 @@ Nvidia GPU kartları karşılaştırması:
 
 |	Kart	|		Çekirdek Sayısı	|	Bellek		|	Bellek Arayüzü |	Güç Tüketimi|
 |---|---|---|---|---|
-	RTX 4080		9728				16 GB GDDR6X	256-bit			320W
+|	RTX 4080|		9728	|			16 GB GDDR6X	|256-bit|			320W|
 	RTX 4070		5888				12 GB GDDR6X	192-bit			200W
 	RTX 4060		3072				8 GB GDDR6		128-bit			115W
 	RTX 4050ti		2560				6 GB GDDR6		96-bit			100W
