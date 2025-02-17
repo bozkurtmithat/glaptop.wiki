@@ -6,9 +6,9 @@ Baştan şunu söylemekte fayda var. Bu işin ucu yok. Fiat egea ile başlayıp 
 
 ### 1. Bütçe
 
-Oyun laptopu alırken Asıl belirleyici unsur bütçedir. Önce bütçemizi belirleyip laptopları filtreleyeceğiz sonra diğer kriterlere göre alacağımız laptopu kesinleştireceğiz. Laptopun ağırlığı ve boyutu taşınabilirlik açısından önemlidir. ana iki kriter. Ben devamlı taşıdığım için 14" 1.3kg olan bir laptop kullanıyorum. Ama Oyun oynamadığım için bana yetiyor. Günlük taşıma yapmayacağı için senin 15.6" -17" arasında olmasını tavsiye ederim. Bazıları şöyle yapıyor 24"-32" harici ekran alıyor bi de klavye mouse alıp laptopu sanki sadece kasaymış gibi kullanıyor. Tatile vs. gittiğinde laptop götürüyor. Tabi bu ekstra maliyet. 
+Oyun laptopu alırken asıl belirleyici unsur bütçedir. Önce bütçemizi belirleyip laptopları filtreleyeceğiz sonra diğer kriterlere göre alacağımız laptopu kesinleştireceğiz. Laptopun ağırlığı ve boyutu taşınabilirlik açısından önemlidir. Günlük taşıma yapmayacaksının boyut e ağırlığın önemi yok. Yine de küçük ekran alıp 24"-32" harici monitor de alabilirsin. Ayrıca klavye mouse alıp laptopu sanki sadece kasaymış gibi de kullanabilirsin.
 
-Teknosa MediaMarkt gidip ekran boyutuna bakın. hangisinin daha iyi olacağını, bi yere giderken de götüreceğiniz için çok da kaba olmasın. Klavye+mouse almana gerek yok ama uzun süre sonra A-S-D-W tuşları yıpranabilir. Baktın yıpranıyor klavye-mouse alırsın.
+>Teknosa, MediaMarkt gibi teknoloji mağzalarına gidip ekran boyutuna bakabilir hatta prada oyun oynayıp ekrana karar kılabilirsiniz. Klavye+mouse almana gerek yok ama uzun süre sonra A-S-D-W tuşları yıpranabilir. Baktın yıpranıyor klavye-mouse alırsın.
 	
 ### 2. Ekran Kartı (GPU)
 
@@ -52,20 +52,19 @@ Oyunlar görüntüleri/grafikleri GPU'da üretir. Onun için GPUnunu çekirdek s
 
 İşlemci, oyunların yanı sıra diğer görevleri de yerine getirir. Oyunlar genellikle çok çekirdekli işlemcilerden faydalanır. Bu nedenle, oyun laptopunda en az 6 çekirdekli bir işlemci tercih etmeniz önerilir. (Örneğin: Intel Core i7 veya AMD Ryzen 7 serisi)
 
-**Intel Model Önerileri**: i5 , i7 ve i9. Rakam büyüdükçe işlemci çekirdek sayısı ve önbellek miktarı artar. Bu da daha iyi performans demektir. "K" serisi işlemciler çarpan kilidi açık olduğu için overclock yapılabilir. Ancak overclock yapmak, işlemcinin ömrünü kısaltabilir ve garanti kapsamı dışına çıkarabilir.  "F" serisi işlemcilerde dahili grafik yongası bulunmaz, bu nedenle harici bir ekran kartı gereklidir.)
-	
-- **i5-13600K**: Hem oyun hem de günlük kullanım için mükemmel bir denge sunar.
-- **i5-13400F**: Daha uygun fiyatlı bir seçenektir ancak yine de iyi bir oyun performansı sunar.
-- **i7-13700K**: Yüksek performanslı bir işlemcidir ve oyunlar için mükemmeldir.
-- **i7-13700F**: "F" serisi işlemcilerde dahili grafik yongası bulunmaz, bu nedenle harici bir ekran kartı gereklidir.
-- **i9-13900K**: En üst düzey performansı sunan işlemcidir. Oyuncular ve profesyoneller için idealdir.
-- **i9-13900KF**: "KF" serisi işlemcilerde dahili grafik yongası bulunmaz ve "K" serisi gibi çarpan kilidi açıktır, yani overclock yapılabilir.
-
->Intel Core i5(Orta seviye kullanıcılar ve oyun oynayanlar için), i7(Yüksek performanslı kullanıcılar, profesyonel işler ve çoklu görevler için), i9(En üst seviye, özellikle video düzenleme, 3D modelleme gibi yoğun iş yüklerine sahip profesyoneller için) gruplanmıştır.
+> **Intel Core AILESI**
+>- i5: Orta seviye kullanıcılar ve oyun oynayanlar için
+>- i7: Yüksek performanslı kullanıcılar, profesyonel işler ve çoklu görevler için
+>- i9: En üst seviye, özellikle video düzenleme, 3D modelleme gibi yoğun iş yüklerine sahip profesyoneller için
 >
->13600K, 14900F gibi model isimlerindeki 13 rakamı `13. nesli` 14 rakamı `14. nesli` ifade eder. Sonraki 600 ve 900 sayılar çekirdek sayısı, önbellek miktarı, saat hızı gibi kombinasyonları ifade eder. Büyük rakam daha fazla performans demektir.
+>`i5-13600K` modelini analiz edecek olursak:
+>- **i5** işlemcinin i5 ailesinden olduğunu
+>- **13... rakamı**: `13. nesil` olduğunu
+>- **600 rakamı** çekirdek sayısı, önbellek miktarı, saat hızı gibi kombinasyonları ifade eder. Büyük rakam daha fazla performans demektir.
+>- **K** harfi overcloack yapılabileceğini bildirir.
 >
->Model numarasının arkasında kullanılan harfler, işlemcinin güç tüketimi, grafik yetenekleri, kilidi açık olup olmadığı gibi bilgiler hakkında ipuçları verir. İşte yaygın olarak kullanılan bazı harflerin anlamları:
+>Model numarasının arkasında kullanılan harfler, işlemcinin güç tüketimi, grafik yetenekleri, kilidi açık olup olmadığı gibi bilgiler hakkında ipuçları verir. Intel için yaygın olarak kullanılan bazı harflerin anlamları:
+>
 >**Temel İşlemci Serisi Belirteçleri**:
 >
 >- **K**: Çarpan kilidi açık, yani hız aşırtma (overclock) için uygun işlemcilerdir. Yüksek performanslı kullanıcılar ve oyuncular için tasarlanmıştır. Örnek: i9-13900K, i7-14700K
@@ -87,20 +86,30 @@ Oyunlar görüntüleri/grafikleri GPU'da üretir. Onun için GPUnunu çekirdek s
 >- **E**: Gömülü sistemler için tasarlanmış işlemcilerdir. Uzun ömürlü ve güvenilir performans sunarlar.
 >- **G**: Entegre grafik işlemcisi gelişmiş olan işlemcilerdir. Oyun ve multimedya performansı için optimize edilmiştir.
 
-**AMD Model Önerileri**: "X" serisi işlemciler daha yüksek saat hızlarına sahiptir ve daha iyi performans sunar. Ancak daha fazla güç tüketirler ve daha pahalıdırlar. "G" serisi işlemcilerde dahili grafik yongası bulunur. Bu sayede harici bir ekran kartı olmadan da temel oyunları oynayabilirsiniz. "G"den uzak duracağız!!!
+**Intel Model Önerileri**: i5 , i7 ve i9. Rakam büyüdükçe işlemci çekirdek sayısı ve önbellek miktarı artar. Bu da daha iyi performans demektir.
+	
+- **i5-13600K**: Hem oyun hem de günlük kullanım için mükemmel bir denge sunar.
+- **i5-13400F**: Daha uygun fiyatlı bir seçenektir ancak yine de iyi bir oyun performansı sunar.
+- **i7-13700K**: Yüksek performanslı bir işlemcidir ve oyunlar için mükemmeldir.
+- **i7-13700F**: "F" serisi işlemcilerde dahili grafik yongası bulunmaz, bu nedenle harici bir ekran kartı gereklidir.
+- **i9-13900K**: En üst düzey performansı sunan işlemcidir. Oyuncular ve profesyoneller için idealdir.
+- **i9-13900KF**: "KF" serisi işlemcilerde dahili grafik yongası bulunmaz ve "K" serisi gibi çarpan kilidi açıktır, yani overclock yapılabilir.
 
-- **Ryzen 5 7600X**: Hem oyun hem de günlük kullanım için mükemmel bir denge sunar.
-- **Ryzen 5 5600X**: Önceki nesil bir işlemci olmasına rağmen hala iyi bir oyun performansı sunar ve daha uygun fiyatlıdır.
-- **Ryzen 7 7800X3D**: 3D V-Cache teknolojisi sayesinde oyunlarda çok yüksek performans sunar.
-- **Ryzen 7 7700X**: Yüksek performanslı bir işlemcidir ve oyunlar için mükemmeldir.
-- **Ryzen 9 7950X3D**: En üst düzey performansı sunan işlemcidir. Oyuncular ve profesyoneller için idealdir.
-- **Ryzen 9 7900X**: Yüksek performanslı bir işlemcidir ve oyunlar için mükemmeldir.
-
-> Ryzen 5(Orta seviye kullanıcılar ve oyun oynayanlar için), 7(Yüksek performanslı kullanıcılar, profesyonel işler ve çoklu görevler için),9(En üst seviye, özellikle video düzenleme, 3D modelleme gibi yoğun iş yüklerine sahip profesyoneller için) gruplanmıştır. Sayı arttıkça bir öncekinin performans kabiliyetini sunabilmektedir. Yani 9 serisi ile de oyun oynanır hem de daha iyi oynanır. Burada amaca uygun makine ayarlanarak maliyet düşürme çabası vardır. 
+> **AMD Ryzen Ailesi**
+>- **Ryzen 5**: Orta seviye kullanıcılar ve oyun oynayanlar için
+>- **Ryzen 7**: Yüksek performanslı kullanıcılar, profesyonel işler ve çoklu görevler için
+>- **Ryzen 9**: En üst seviye, özellikle video düzenleme, 3D modelleme gibi yoğun iş yüklerine sahip profesyoneller için
 >
-> `Ryzen 5 5600X` ve `Ryzen 5 7600X`teki 5600X ve 7600X'lere odaklanırsak baştaki rakamlar Zen mimarisini(işlmecinin kaç nanometre olduğunu ...) ifade eder. Şu an piyasada Zen 1, Zen 2, Zen 3 ve Zen 4 tabanlı işlemciler vardır. Zen 5 ler 2024 son çeyrekte    
+> Sayı arttıkça bir öncekinin performans kabiliyetini sunabilmektedir. Yani 9 serisi ile de oyun oynanır hem de daha iyi oynanır. Burada amaca uygun makine ayarlanarak maliyet düşürme çabası vardır. 
 >
-> Model numarasının arkasındaki harflerin açıklması
+> `Ryzen 5 5600X` modelini analiz edecek olursak
+>- **Ryzen 5**: işlemci ailesini ryzen 5 olduğunu,
+>- **5... rakamı**: işlemci neslinin Zen3 olduğunu, (7... olsaydı Zen4, 9... olsa zen5 ama şuan ülkemizde yok.) 
+>- **700 rakamı**: çekirdek sayısı, önbellek miktarı, saat hızı gibi kombinasyonları ifade eder. Büyük rakam daha fazla performans demektir.
+>- **X**: Overcloak yapılabildiğini bildirir.
+>
+>Model numarasının arkasında kullanılan harfler, işlemcinin güç tüketimi, grafik yetenekleri, kilidi açık olup olmadığı gibi bilgiler hakkında ipuçları verir. Intel için yaygın olarak kullanılan bazı harflerin anlamları:
+>
 > **Temel İşlemci Serisi Belirteçleri:**
 >
 >- **X**: Yüksek performanslı ve çarpan kilidi açık işlemcilerdir. Hız aşırtma (overclock) yapmak isteyen kullanıcılar için idealdir. Örnek: Ryzen 9 7950X, Ryzen 7 7800X3D
@@ -118,6 +127,17 @@ Oyunlar görüntüleri/grafikleri GPU'da üretir. Onun için GPUnunu çekirdek s
 > **Diğer Belirteçler:**
 >
 >- **PRO**: İşletmeler için tasarlanmış, gelişmiş güvenlik ve yönetim özelliklerine sahip işlemcilerdir.
+
+
+**AMD Model Önerileri**: "X" serisi işlemciler daha yüksek saat hızlarına sahiptir ve daha iyi performans sunar. Ancak daha fazla güç tüketirler ve daha pahalıdırlar. "G" serisi işlemcilerde dahili grafik yongası bulunur. Bu sayede harici bir ekran kartı olmadan da temel oyunları oynayabilirsiniz. "G"den uzak duracağız!!!
+
+- **Ryzen 5 7600X**: Hem oyun hem de günlük kullanım için mükemmel bir denge sunar.
+- **Ryzen 5 5600X**: Önceki nesil bir işlemci olmasına rağmen hala iyi bir oyun performansı sunar ve daha uygun fiyatlıdır.
+- **Ryzen 7 7800X3D**: 3D V-Cache teknolojisi sayesinde oyunlarda çok yüksek performans sunar.
+- **Ryzen 7 7700X**: Yüksek performanslı bir işlemcidir ve oyunlar için mükemmeldir.
+- **Ryzen 9 7950X3D**: En üst düzey performansı sunan işlemcidir. Oyuncular ve profesyoneller için idealdir.
+- **Ryzen 9 7900X**: Yüksek performanslı bir işlemcidir ve oyunlar için mükemmeldir.
+
 
 ### 4. RAM (Bellek)
 
