@@ -1,6 +1,6 @@
 # GAMING LAPTOP REHBERİ
 
-Baştan şunu söylemekte fayda var. Bu işin ucu yok. Fiat egea ile başlayıp Ferrari ile bitirebilirsin. Ürün yelpazesi çok geniş olduğundan aşağıdaki sırlamada gitmekte fayda var. 
+Baştan şunu söylemekte fayda var. Teknolojik gelişimin hızlı olması, ürün yelpazesinin geniş olması ve belki 1 ay sonra bu çalışma çöp olacak. Fiat egea ile başlayıp Ferrari ile bitirebilirsin.  olduğundan aşağıdaki sırlamada gitmekte fayda var. 
 
 ## KRİTERLER
 
@@ -8,7 +8,7 @@ Baştan şunu söylemekte fayda var. Bu işin ucu yok. Fiat egea ile başlayıp 
 
 Oyun laptopu alırken asıl belirleyici unsur bütçedir. Önce bütçemizi belirleyip laptopları filtreleyeceğiz sonra diğer kriterlere göre alacağımız laptopu kesinleştireceğiz. Laptopun ağırlığı ve boyutu taşınabilirlik açısından önemlidir. Günlük taşıma yapmayacaksının boyut e ağırlığın önemi yok. Yine de küçük ekran alıp 24"-32" harici monitor de alabilirsin. Ayrıca klavye mouse alıp laptopu sanki sadece kasaymış gibi de kullanabilirsin.
 
->Teknosa, MediaMarkt gibi teknoloji mağzalarına gidip ekran boyutuna bakabilir hatta prada oyun oynayıp ekrana karar kılabilirsiniz. Klavye+mouse almana gerek yok ama uzun süre sonra A-S-D-W tuşları yıpranabilir. Baktın yıpranıyor klavye-mouse alırsın.
+>Teknosa, MediaMarkt gibi teknoloji mağzalarına gidip ekran boyutuna bakabilir hatta orada oyun oynayıp ekrana karar kılabilirsiniz. Klavye+mouse almana gerek yok ama uzun süre sonra A-S-D-W tuşları yıpranabilir. Baktın yıpranıyor klavye-mouse alırsın.
 	
 ### 2. Ekran Kartı (GPU)
 
