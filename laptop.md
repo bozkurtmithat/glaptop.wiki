@@ -138,6 +138,10 @@ Oyun görüntüleri/grafikleri GPU'da üretir. Onun için GPU'nun çekirdek say�
 - **Ryzen 9 7950X3D**: En üst düzey performansı sunan işlemcidir. Oyuncular ve profesyoneller için idealdir.
 - **Ryzen 9 7900X**: Yüksek performanslı bir işlemcidir ve oyunlar için mükemmeldir.
 
+![image](https://github.com/user-attachments/assets/30fa4979-7b59-47b4-90db-15caab15b1eb)
+
+![image](https://github.com/user-attachments/assets/c2727408-bce8-40b8-a22f-addb465d343a)
+
 
 ### 4. RAM (Bellek)
 
