@@ -1,14 +1,14 @@
 # GAMING LAPTOP REHBERİ
 
-Baştan şunu söylemekte fayda var. Teknolojik gelişimin hızlı olması, ürün yelpazesinin geniş olması ve belki 1 ay sonra bu çalışma çöp olacak. Fiat egea ile başlayıp Ferrari ile bitirebilirsin.  olduğundan aşağıdaki sırlamada gitmekte fayda var. 
+Baştan şunu söylemekte fayda var. Teknolojik gelişimin hızlı olması(belki 1 ay sonra bu çalışma çöp olacak), ürün yelpazesinin geniş olması insanın kafasını karıştırabiliyor. Fiat egea alacağım diye başlayan yolculuk Ferrari alarak son bulabildiği gibi fiyat/performans/amaç üçgeninde optimum noktayı yakalamaya çalıcağız.
 
 ## KRİTERLER
 
 ### 1. Bütçe
 
-Oyun laptopu alırken asıl belirleyici unsur bütçedir. Önce bütçemizi belirleyip laptopları filtreleyeceğiz sonra diğer kriterlere göre alacağımız laptopu kesinleştireceğiz. Laptopun ağırlığı ve boyutu taşınabilirlik açısından önemlidir. Günlük taşıma yapmayacaksının boyut e ağırlığın önemi yok. Yine de küçük ekran alıp 24"-32" harici monitor de alabilirsin. Ayrıca klavye mouse alıp laptopu sanki sadece kasaymış gibi de kullanabilirsin.
+Gaming laptopu alırken asıl belirleyici unsur bütçedir. Önce bütçemizi belirleyip laptopları filtreleyeceğiz sonra diğer kriterlere göre alacağımız laptopu kesinleştireceğiz. Laptopun ağırlığı ve boyutu taşınabilirlik açısından önemlidir. Günlük taşıma yapmayacaksının boyutun ve ağırlığın önemi yok. Yine de küçük ekranlı bir laptopa 24"-32" harici monitor de takabilirsin ve hatta klavye mouse ile de laptopunu sanki sadece kasaymış gibi de kullanabilirsin.
 
->Teknosa, MediaMarkt gibi teknoloji mağzalarına gidip ekran boyutuna bakabilir hatta orada oyun oynayıp ekrana karar kılabilirsiniz. Klavye+mouse almana gerek yok ama uzun süre sonra A-S-D-W tuşları yıpranabilir. Baktın yıpranıyor klavye-mouse alırsın.
+>Teknosa, MediaMarkt gibi teknoloji mağzalarına gidip ekran boyutuna bakabilir hatta orada oyun oynayıp ekrana karar kılabilirsiniz. Klavye+mouse almaya ilk eteapta gerek olmayabilir. Fakat bir süre sonra A-S-D-W tuşları yıpranabilir. Yıpranmayı hissettiğinizde klavye+mouse alabilirsiniz.
 	
 ### 2. Ekran Kartı (GPU)
 
@@ -20,9 +20,9 @@ Oyun performansını en çok etkileyen bileşendir. Yüksek performanslı bir ek
 >- 1440p (2k): 2560x1440  QHD diye de geçer. 
 >- 1080p (1K): 1920x1080  Full HD diye de geçer.
 >
->Ekran çözünürlüğü aslında Ekran ile alakalı ama Ekran kartı ile Ekran arasındaki sıkı bağ ve uyum zorunluluğu bu konuyu burada izah etmeyi gerektiriyor. Ekran kartının çıkış çözünürlüğü Laptopun ekranı tarafından desteklenmelidir. Örneğin 4K yayını HD TV'de izlersen ayrıntıları göremezsin. 2K TV'de HD yayın izlemek de (upscale işlemini tam katı olmadığı için iyi yapamadığından) bazen iyi sonuçlar vermiyor.
+>Ekran çözünürlüğü aslında Ekran ile alakalı ama Ekran kartı ile Ekran arasındaki sıkı bağ ve uyum zorunluluğu bu konuyu burada izah etmeyi gerektiriyor. Ekran kartının çıkış çözünürlüğü Laptopun ekranı tarafından desteklenmelidir. Örneğin 4K yayını HD TV'de izlersen ayrıntıları göremezsin. 2K TV'de HD yayın izlemek de (upscale işlemini tam katı olmadığı için iyi yapamadığından) iyi sonuçlar vermeyebilir.
 
-Oyunlar görüntüleri/grafikleri GPU'da üretir. Onun için GPUnunu çekirdek sayısı, bellek miktarı önemlidir. Zaten bunlar model olarak sunuluyor.Aşağıda karşılaştırma tablosu yer almaktadır.
+Oyun görüntüleri/grafikleri GPU'da üretir. Onun için GPU'nun çekirdek sayısı, bellek miktarı önemlidir. Bu kombinasyonlar zaten hazır modellerle sunuluyor. Modellere ait karşılaştırma tablosu aşağıda yer almaktadır.
 
 **GPU kartları karşılaştırması**
 
@@ -39,12 +39,12 @@ Oyunlar görüntüleri/grafikleri GPU'da üretir. Onun için GPUnunu çekirdek s
 |AMD RX 6700 XT|2560|12 GB GDDR6|192-bit|230W|1K|
 |AMD RX 6600 XT|2048|8 GB GDDR6|128-bit|160W|1K|
 
->Nvidia performans anlamında bi tık önde ama AMD ekran kartları fiyat/performans açısından öndedir.
+>Nvidia performans anlamında bir adım önde ama AMD ekran kartları fiyat/performans açısından daha uygundur.
 
->Oynanacak oyunların çözünürlükleri dikkate alınmalı. Piyasada genelde 1K(HD) ve 2K(QHD) oyunlar var. 1K'da daha fazla FPS(Saniyedeki Kare sayısı) sağlandığı için oyun akıcı olur. Çok oyunculu (internetten ortak oynanan) oyunlarda 1K daha uygun olacaktır.
+>Oynanacak oyunların çözünürlükleri dikkate alınmalı. Piyasada genelde 1K(HD) ve 2K(QHD) oyunlar var. 1K'da daha fazla FPS(Saniyedeki Kare sayısı) sağlandığı için oyun akıcı olur. Çok oyunculu (internetten ortak oynanan) oyunlarda 1K daha uygundur.
 
 **Güç Tüketimi önemlidir.**
-1. Fazla güç tüketimi fazla ısınma demektir. Bu da fanın devreye sık girmesi demektir. Soğuturken fan sesi rahatsız etmemeli. 
+1. Fazla güç tüketimi fazla ısınma ve sonucunda fanın devreye sık girmesi demektir. Soğuturken fan sesi rahatsız etmemeli. 
 
 2. Fazla güç tüketimi fazla elektrik faturası demektir. Elbette  tablodaki Güç tüketimi değerleri maksimum güç tüketimini gösterir, her zaman bu seviyede çalıştığı anlamına gelmez. Örneğin Nvidia RTX 4080 için hesabı 4 saat üzerinden yaparsak `[kW birim fiyatı]x320x4/1000` den fatura hesabı yapılabilir.
 
@@ -61,9 +61,9 @@ Oyunlar görüntüleri/grafikleri GPU'da üretir. Onun için GPUnunu çekirdek s
 >- **i5** işlemcinin i5 ailesinden olduğunu
 >- **13... rakamı**: `13. nesil` olduğunu
 >- **600 rakamı** çekirdek sayısı, önbellek miktarı, saat hızı gibi kombinasyonları ifade eder. Büyük rakam daha fazla performans demektir.
->- **K** harfi overcloack yapılabileceğini bildirir.
+>- **K** harfi overcloack yapılabildiğini ifade eder.
 >
->Model numarasının arkasında kullanılan harfler, işlemcinin güç tüketimi, grafik yetenekleri, kilidi açık olup olmadığı gibi bilgiler hakkında ipuçları verir. Intel için yaygın olarak kullanılan bazı harflerin anlamları:
+>Model numarasının arkasında kullanılan harfler, işlemcinin güç tüketimi, grafik yetenekleri, kilidi açık(overcloak) olup olmadığı gibi bilgiler hakkında ipuçları verir. Intel için yaygın olarak kullanılan bazı harflerin anlamları:
 >
 >**Temel İşlemci Serisi Belirteçleri**:
 >
