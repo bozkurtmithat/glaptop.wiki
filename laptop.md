@@ -274,6 +274,8 @@ ASUS'un bu serisi, daha giriş seviyesi oyun dizüstü bilgisayarlarını içeri
 
 > Bence ASUS için ROG ve TUF serisi incelenmeli, Gaming series giriş seviyesi olduğu için salla.
 
+***
+
 ### MSI
 
 #### Titan Serisi
@@ -294,6 +296,7 @@ Daha uygun fiyatlı olmasına rağmen oyun performansı sunan giriş seviyesi mo
 #### Cyborg Serisi:
 Farklı ve özgün tasarımlarıyla dikkat çeken oyuncu dizüstü bilgisayarlarıdır.
 
+***
 
 ### LENOVO
 
@@ -313,6 +316,7 @@ Daha uygun fiyatlı ancak yine de yüksek performanslı oyun dizüstü bilgisaya
 
 Giriş seviyesi oyuncular için tasarlanmış, uygun fiyatlı oyun dizüstü bilgisayarları sunar. Temel oyun ihtiyaçlarını karşılamak için yeterli performansı sunan bu seri, bütçe dostu seçenekler arayan oyuncular için idealdir.
 
+***
 
 ### DELL
 
@@ -331,6 +335,8 @@ Daha uygun fiyatlı ancak yine de yüksek performanslı oyun dizüstü bilgisaya
 - **G15**: 15 inç ekranlı ve yüksek performanslı oyun dizüstü bilgisayarları sunar. Farklı ihtiyaçlara uygun çeşitli modeller içerir.
 - **G16**: 16 inç ekranlı ve yüksek performanslı oyun dizüstü bilgisayarları sunar. Geniş ekranı sayesinde oyunculara daha sürükleyici bir deneyim sunar.
 - **G5**: Daha ince ve hafif tasarımlı oyun dizüstü bilgisayarları sunar. Taşınabilirlik ve performansı bir araya getiren bu modeller, oyunculara esneklik sağlar.
+
+***
 
 ### HP
 
