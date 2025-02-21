@@ -145,7 +145,76 @@ Oyun görüntüleri/grafikleri GPU'da üretir. Onun için GPU'nun çekirdek say�
 
 ### 4. RAM (Bellek)
 
-Oyunlar ve uygulamalar, verileri hızlı bir şekilde erişmek için RAM'i kullanır. Yeterli miktarda RAM, oyunların daha akıcı çalışmasını sağlar. Güncel oyunlar için en az 16 GB RAM önerilir.
+Oyunlar ve uygulamalar, verileri hızlı bir şekilde erişmek için RAM'i kullanır. Yeterli miktarda RAM, oyunların daha akıcı çalışmasını sağlar. Güncel oyunlar için en az 16 GB RAM önerilir. 
+
+**JEDEC**, bellek modülleri de dahil olmak üzere yarı iletken bileşenler için standartlar belirleyen önemli bir kuruluştur. JEDEC standartları, bellek modüllerinin hızları, zamanlamaları ve diğer teknik özelliklerini tanımlar. Bu standartlar, farklı üreticilerin bellek modüllerinin birbiriyle uyumlu olmasını sağlar. Örneğin, DDR4-2400, DDR4-2666 ve DDR4-3200 gibi bellek hızları JEDEC tarafından belirlenen standartlardır. Bellek üreticileri, JEDEC standartlarının ötesinde daha yüksek performanslı bellek modülleri de üretebilirler. Bu tür modüller genellikle "XMP" (Intel) veya "AMP" (AMD) profilleriyle gelirler ve anakartın BIOS'undan etkinleştirilerek daha yüksek hızlarda çalıştırılabilirler.
+
+#### **Bilgisayar Bellek Türleri Nelerdir?**
+
+Bilgisayar belleği (RAM - Random Access Memory), işlemcinin verileri hızlıca okuması ve işlemesi için kullanılan geçici bir depolama birimidir. Bellek türleri, performans ve kullanım amaçlarına göre farklılık gösterir. İşte temel bellek türleri:
+
+##### **1. DRAM (Dynamic RAM)**  
+Dinamik RAM, bilgisayarların çoğunda kullanılan temel bellek türüdür. Verileri tutmak için sürekli olarak yenilemeye (refresh) ihtiyaç duyar.
+
+- **SDRAM (Synchronous DRAM):** Saat sinyaline senkronize çalışır ve CPU ile daha uyumlu bir performans sağlar. Eski sistemlerde kullanılır.
+- **DDR (Double Data Rate) SDRAM:** DDR ailesi, SDRAM’in daha hızlı ve daha verimli versiyonudur. Günümüzde yaygın olarak kullanılan RAM türüdür.
+  - **DDR, DDR2, DDR3:** Eski nesil sistemlerde kullanılır, güncel sistemler için uygun değildir.
+  - **DDR4:** Yeni nesil bilgisayarlar için standart RAM türüdür. Yüksek hızlar, düşük güç tüketimi ve geniş kapasite sunar.
+  - **DDR5:** En yeni nesil RAM teknolojisidir. Daha yüksek hızlar, verimlilik ve gelecekteki uygulamalara uygunluk sağlar.
+
+##### **2. SRAM (Static RAM)**  
+SRAM, verileri tutmak için yenileme gerektirmez, bu nedenle çok hızlıdır. Ancak pahalı ve büyük boyutludur. Genellikle **CPU önbelleği (L1, L2, L3)** olarak kullanılır.
+
+##### **3. VRAM (Video RAM)**  
+Ekran kartları için özel olarak tasarlanmış bir bellek türüdür. Yüksek çözünürlüklü görüntülerin ve oyunların hızlı işlenmesini sağlar.
+
+- **GDDR (Graphics DDR):** Grafik kartlarında kullanılan VRAM türü. GDDR5, GDDR6 gibi versiyonları vardır.
+- **HBM (High Bandwidth Memory):** Gelişmiş grafik kartlarında yüksek bant genişliği sunar.
+
+##### **4. LPDDR (Low-Power DDR)**  
+Düşük güç tüketimi için tasarlanmıştır ve genellikle dizüstü bilgisayarlar, tabletler ve mobil cihazlarda kullanılır. LPDDR4 ve LPDDR5, modern cihazlarda yaygındır.
+
+##### **5. Flash Bellek**  
+Kalıcı depolama için kullanılır ve RAM’den farklıdır. SSD’lerde, USB belleklerde ve hafıza kartlarında kullanılır.
+
+**Yeni Nesil Kişisel Bilgisayarlarda Hangi Tür RAM Kullanılmalı?**
+
+Yeni nesil kişisel bilgisayarlar için RAM seçerken **DDR4** ve **DDR5** bellek türlerine odaklanmak gerekir. İşte öneriler:
+
+**1. DDR4 RAM**
+- **Avantajları:**
+  - Geniş uyumluluk (çoğu anakart ve işlemci DDR4 destekler).
+  - Yüksek hızlar (2400 MHz - 3600 MHz arası yaygın).
+  - Uygun fiyatlı.
+- **Kullanım Alanı:** Orta ve üst seviye masaüstü/dizüstü bilgisayarlar.
+- **Örnek Uygulamalar:** Oyun oynama, genel ofis işleri, içerik üretimi.
+
+**2. DDR5 RAM**
+- **Avantajları:**
+  - Daha yüksek veri aktarım hızları (4800 MHz ve üzeri).
+  - Daha düşük güç tüketimi.
+  - Gelecekteki uygulamalar ve teknolojiler için uygunluk.
+- **Kullanım Alanı:** En yeni nesil sistemler, yüksek performanslı oyun ve profesyonel işler.
+- **Örnek Uygulamalar:** 4K video düzenleme, yapay zeka uygulamaları, yoğun oyun performansı.
+- **Not:** DDR5 RAM, sadece **DDR5 uyumlu anakartlar ve işlemciler** ile kullanılabilir (örneğin, AMD Ryzen 7000 veya Intel 12./13. Nesil işlemciler).
+
+**Yeni Nesil Sistem İçin RAM Önerileri**
+1. **Günlük Kullanım ve Orta Seviye Sistemler:**
+   - **DDR4 RAM, 16 GB (2x8 GB), 3200 MHz**: Hem oyun hem de genel kullanım için yeterli.
+   - **Markalar:** Corsair, Kingston, G.Skill, Crucial.
+
+2. **Yüksek Performanslı Sistemler:**
+   - **DDR5 RAM, 32 GB (2x16 GB), 6000 MHz ve üzeri**: Üst düzey performans ve çoklu görevler için idealdir.
+   - **Markalar:** Corsair Dominator, G.Skill Trident Z5, Kingston Fury Beast.
+
+3. **Bellek Kapasitesi:**
+   - **16 GB:** Günlük kullanım ve oyun için minimum öneri.
+   - **32 GB:** İçerik üretimi, 3D modelleme veya yoğun çoklu görev için.
+   - **64 GB ve üzeri:** Profesyonel uygulamalar, iş istasyonları ve sunucular.
+
+Bellek ile ilgili Özet gçemek gerkirse, eğer sisteminiz DDR4 destekliyorsa, **DDR4-3200 MHz veya 3600 MHz** bir RAM almak maliyet/performans açısından iyi bir seçim olacaktır. Ancak geleceğe yönelik bir sistem kuruyorsanız ve anakart/işlemciniz destekliyorsa, **DDR5 RAM** tercih etmek daha mantıklı olur.
+
+
 
 ### 5. Depolama
 
