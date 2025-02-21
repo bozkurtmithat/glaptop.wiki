@@ -198,6 +198,16 @@ Yeni nesil kişisel bilgisayarlar için RAM seçerken **DDR4** ve **DDR5** belle
 - **Örnek Uygulamalar:** 4K video düzenleme, yapay zeka uygulamaları, yoğun oyun performansı.
 - **Not:** DDR5 RAM, sadece **DDR5 uyumlu anakartlar ve işlemciler** ile kullanılabilir (örneğin, AMD Ryzen 7000 veya Intel 12./13. Nesil işlemciler).
 
+||JEDEC standardı|OC modüller|Band Genişliği (en fazla)
+|---|---|---|---|
+|DDR |	  400 MT/s|  533 MT/s|3.2 GB/s|
+|DDR2|	1,066 MT/s|1,333 MT/s|8.5 GB/s|
+|DDR3|	2,133 MT/s|2,666 MT/s|17.0 GB/s|
+|DDR4|	3,200 MT/s|5,333 MT/s|28.8 GB/s|
+|DDR5|	6,400 MT/s|8,400 MT/s|67.2 GB/s|
+|DDR6*(henuz yok) |12,800 MT/s|	16,800 MT/s|134.4 GB/s+|
+
+
 **Yeni Nesil Sistem İçin RAM Önerileri**
 1. **Günlük Kullanım ve Orta Seviye Sistemler:**
    - **DDR4 RAM, 16 GB (2x8 GB), 3200 MHz**: Hem oyun hem de genel kullanım için yeterli.
@@ -286,52 +296,56 @@ Daha uygun fiyatlı olmasına rağmen oyun performansı sunan giriş seviyesi mo
 Farklı ve özgün tasarımlarıyla dikkat çeken oyuncu dizüstü bilgisayarlarıdır.
 
 
-LENOVO
-	1. Legion Serisi: Lenovo'nun en üst düzey oyun dizüstü bilgisayarlarını içeren serisidir. En son teknolojiye sahip donanımlar, yüksek performanslı ekranlar ve gelişmiş soğutma çözümleriyle donatılmıştır. Legion serisi, oyunculara en üstün oyun deneyimini sunmayı hedefler.
+### LENOVO
 
-		Legion 9: En üst düzey performansı ve en iyi özellikleri sunan amiral gemisi modellerdir.
+#### Legion Serisi
+
+Lenovo'nun en üst düzey oyun dizüstü bilgisayarlarını içeren serisidir. En son teknolojiye sahip donanımlar, yüksek performanslı ekranlar ve gelişmiş soğutma çözümleriyle donatılmıştır. Legion serisi, oyunculara en üstün oyun deneyimini sunmayı hedefler.
+
+- **Legion 9**: En üst düzey performansı ve en iyi özellikleri sunan amiral gemisi modellerdir.
+- **Legion Pro**: Yüksek performanslı ve özelleştirilebilir dizüstü bilgisayarlar sunar. Oyunculara geniş bir yelpazede seçenek sunan Legion Pro serisi, farklı ihtiyaçlara uygun modeller içerir.
+- **Legion Slim**: İnce ve hafif tasarımlarıyla dikkat çeken bu seri, taşınabilirlik ve performansı bir araya getirir. Şık görünümleri ve güçlü donanımlarıyla hem oyuncular hem de içerik üreticiler için idealdir.
+- **Legion 7/5**: Yüksek performanslı ve özelliklerle donatılmış dizüstü bilgisayarlar sunar. Oyunculara mükemmel bir oyun deneyimi sunan bu seri, farklı ihtiyaçlara uygun çeşitli modeller içerir.
+
+#### IdeaPad Gaming Serisi
+Daha uygun fiyatlı ancak yine de yüksek performanslı oyun dizüstü bilgisayarları sunar. Dayanıklı tasarımları ve güçlü donanımlarıyla dikkat çeken bu seri, oyunculara mükemmel bir fiyat/performans oranı sunar.
+
+#### LOQ Serisi
+
+Giriş seviyesi oyuncular için tasarlanmış, uygun fiyatlı oyun dizüstü bilgisayarları sunar. Temel oyun ihtiyaçlarını karşılamak için yeterli performansı sunan bu seri, bütçe dostu seçenekler arayan oyuncular için idealdir.
+
+
+### DELL
+
+#### Alienware Serisi
+
+Dell'in en üst düzey oyun dizüstü bilgisayarlarını içeren serisidir. En son teknolojiye sahip donanımlar, yüksek performanslı ekranlar ve gelişmiş soğutma çözümleriyle donatılmıştır. Alienware serisi, oyunculara en üstün oyun deneyimini sunmayı hedefler.
+
+- **Alienware m Serisi**: Yüksek performanslı ve taşınabilir oyun dizüstü bilgisayarları sunar. Farklı ekran boyutları ve özelliklere sahip modeller içerir.
+- **Alienware x Serisi**: İnce ve hafif tasarımlarıyla dikkat çeken bu seri, taşınabilirlik ve performansı bir araya getirir. Şık görünümleri ve güçlü donanımlarıyla hem oyuncular hem de içerik üreticiler için idealdir.
+- **Alienware 15/17**: Büyük ekranlı ve yüksek performanslı oyun dizüstü bilgisayarları sunar. Oyunculara geniş bir oyun deneyimi sunan bu modeller, farklı ihtiyaçlara uygun çeşitli seçenekler içerir.
+
+#### G Serisi
+
+Daha uygun fiyatlı ancak yine de yüksek performanslı oyun dizüstü bilgisayarları sunar. Dayanıklı tasarımları ve güçlü donanımlarıyla dikkat çeken bu seri, oyunculara mükemmel bir fiyat/performans oranı sunar.
 	
-		Legion Pro: Yüksek performanslı ve özelleştirilebilir dizüstü bilgisayarlar sunar. Oyunculara geniş bir yelpazede seçenek sunan Legion Pro serisi, farklı ihtiyaçlara uygun modeller içerir.
-	
-		Legion Slim: İnce ve hafif tasarımlarıyla dikkat çeken bu seri, taşınabilirlik ve performansı bir araya getirir. Şık görünümleri ve güçlü donanımlarıyla hem oyuncular hem de içerik üreticiler için idealdir.
-	
-		Legion 7/5: Yüksek performanslı ve özelliklerle donatılmış dizüstü bilgisayarlar sunar. Oyunculara mükemmel bir oyun deneyimi sunan bu seri, farklı ihtiyaçlara uygun çeşitli modeller içerir.
+- **G15**: 15 inç ekranlı ve yüksek performanslı oyun dizüstü bilgisayarları sunar. Farklı ihtiyaçlara uygun çeşitli modeller içerir.
+- **G16**: 16 inç ekranlı ve yüksek performanslı oyun dizüstü bilgisayarları sunar. Geniş ekranı sayesinde oyunculara daha sürükleyici bir deneyim sunar.
+- **G5**: Daha ince ve hafif tasarımlı oyun dizüstü bilgisayarları sunar. Taşınabilirlik ve performansı bir araya getiren bu modeller, oyunculara esneklik sağlar.
 
-	2. IdeaPad Gaming Serisi: Daha uygun fiyatlı ancak yine de yüksek performanslı oyun dizüstü bilgisayarları sunar. Dayanıklı tasarımları ve güçlü donanımlarıyla dikkat çeken bu seri, oyunculara mükemmel bir fiyat/performans oranı sunar.
+### HP
 
-	3. LOQ Serisi: Giriş seviyesi oyuncular için tasarlanmış, uygun fiyatlı oyun dizüstü bilgisayarları sunar. Temel oyun ihtiyaçlarını karşılamak için yeterli performansı sunan bu seri, bütçe dostu seçenekler arayan oyuncular için idealdir.
+#### OMEN Serisi
 
+HP'nin en üst düzey oyun dizüstü bilgisayarlarını içeren serisidir. En son teknolojiye sahip donanımlar, yüksek performanslı ekranlar ve gelişmiş soğutma çözümleriyle donatılmıştır. OMEN serisi, oyunculara en üstün oyun deneyimini sunmayı hedefler.
 
-DELL
-	1. Alienware Serisi: Dell'in en üst düzey oyun dizüstü bilgisayarlarını içeren serisidir. En son teknolojiye sahip donanımlar, yüksek performanslı ekranlar ve gelişmiş soğutma çözümleriyle donatılmıştır. Alienware serisi, oyunculara en üstün oyun deneyimini sunmayı hedefler.
+- **OMEN 16**: Yüksek performanslı ve geniş ekranlı oyun dizüstü bilgisayarları sunar. Oyunculara sürükleyici bir oyun deneyimi sunan bu model, farklı ihtiyaçlara uygun çeşitli seçenekler içerir.
+- **OMEN 17**: Daha da büyük ekranlı ve yüksek performanslı oyun dizüstü bilgisayarları sunar. Oyunculara en üst düzey oyun deneyimini sunmayı hedefler.
+- **OMEN Transcend 16**: İnce ve hafif tasarımlarıyla dikkat çeken bu seri, taşınabilirlik ve performansı bir araya getirir. Şık görünümleri ve güçlü donanımlarıyla hem oyuncular hem de içerik üreticiler için idealdir.
 
-		Alienware m Serisi: Yüksek performanslı ve taşınabilir oyun dizüstü bilgisayarları sunar. Farklı ekran boyutları ve özelliklere sahip modeller içerir.
-		
-		Alienware x Serisi: İnce ve hafif tasarımlarıyla dikkat çeken bu seri, taşınabilirlik ve performansı bir araya getirir. Şık görünümleri ve güçlü donanımlarıyla hem oyuncular hem de içerik üreticiler için idealdir.
-		
-		Alienware 15/17: Büyük ekranlı ve yüksek performanslı oyun dizüstü bilgisayarları sunar. Oyunculara geniş bir oyun deneyimi sunan bu modeller, farklı ihtiyaçlara uygun çeşitli seçenekler içerir.
+#### Victus Serisi
 
-	2. G Serisi: Daha uygun fiyatlı ancak yine de yüksek performanslı oyun dizüstü bilgisayarları sunar. Dayanıklı tasarımları ve güçlü donanımlarıyla dikkat çeken bu seri, oyunculara mükemmel bir fiyat/performans oranı sunar.
-	
-		G15: 15 inç ekranlı ve yüksek performanslı oyun dizüstü bilgisayarları sunar. Farklı ihtiyaçlara uygun çeşitli modeller içerir.
-	
-		G16: 16 inç ekranlı ve yüksek performanslı oyun dizüstü bilgisayarları sunar. Geniş ekranı sayesinde oyunculara daha sürükleyici bir deneyim sunar.
-	
-		G5: Daha ince ve hafif tasarımlı oyun dizüstü bilgisayarları sunar. Taşınabilirlik ve performansı bir araya getiren bu modeller, oyunculara esneklik sağlar.
+Daha uygun fiyatlı ancak yine de yüksek performanslı oyun dizüstü bilgisayarları sunar. Dayanıklı tasarımları ve güçlü donanımlarıyla dikkat çeken bu seri, oyunculara mükemmel bir fiyat/performans oranı sunar.
 
-HP
-	1. OMEN Serisi: HP'nin en üst düzey oyun dizüstü bilgisayarlarını içeren serisidir. En son teknolojiye sahip donanımlar, yüksek performanslı ekranlar ve gelişmiş soğutma çözümleriyle donatılmıştır. OMEN serisi, oyunculara en üstün oyun deneyimini sunmayı hedefler.
-
-		OMEN 16: Yüksek performanslı ve geniş ekranlı oyun dizüstü bilgisayarları sunar. Oyunculara sürükleyici bir oyun deneyimi sunan bu model, farklı ihtiyaçlara uygun çeşitli seçenekler içerir.
-
-		OMEN 17: Daha da büyük ekranlı ve yüksek performanslı oyun dizüstü bilgisayarları sunar. Oyunculara en üst düzey oyun deneyimini sunmayı hedefler.
-
-		OMEN Transcend 16: İnce ve hafif tasarımlarıyla dikkat çeken bu seri, taşınabilirlik ve performansı bir araya getirir. Şık görünümleri ve güçlü donanımlarıyla hem oyuncular hem de içerik üreticiler için idealdir.
-
-	2. Victus Serisi: Daha uygun fiyatlı ancak yine de yüksek performanslı oyun dizüstü bilgisayarları sunar. Dayanıklı tasarımları ve güçlü donanımlarıyla dikkat çeken bu seri, oyunculara mükemmel bir fiyat/performans oranı sunar.
-
-		Victus 16: 16 inç ekranlı ve yüksek performanslı oyun dizüstü bilgisayarları sunar. Farklı ihtiyaçlara uygun çeşitli modeller içerir.
-	
-		Victus 15: 15 inç ekranlı ve daha kompakt tasarımlı oyun dizüstü bilgisayarları sunar. Taşınabilirlik ve performansı bir araya getiren bu modeller, oyunculara esneklik sağlar.
-
-
+- **Victus 16**: 16 inç ekranlı ve yüksek performanslı oyun dizüstü bilgisayarları sunar. Farklı ihtiyaçlara uygun çeşitli modeller içerir.
+- **Victus 15**: 15 inç ekranlı ve daha kompakt tasarımlı oyun dizüstü bilgisayarları sunar. Taşınabilirlik ve performansı bir araya getiren bu modeller, oyunculara esneklik sağlar.
