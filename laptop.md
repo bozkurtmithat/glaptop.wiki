@@ -252,10 +252,9 @@ Arkadan aydınlatmalı olsun. Gece ışık açmadan da tuşları görebilmek iç
 
 ## LAPTOP MARKALARI VE MODELLERİ
 
-	
 ### ASUS
 
-#### 1. ROG (Republic of Gamers) Serisi
+#### ROG (Republic of Gamers) Serisi
 
 ROG serisi, ASUS'un en üst düzey oyun dizüstü bilgisayarlarını içerir. En son teknolojiye sahip donanımlar, yüksek performanslı ekranlar ve yenilikçi soğutma çözümleriyle donatılmıştır. ROG serisi, oyunculara en üstün oyun deneyimini sunmayı hedefler.
 
@@ -265,11 +264,11 @@ ROG serisi, ASUS'un en üst düzey oyun dizüstü bilgisayarlarını içerir. En
 
 - **ROG Flow**: Yenilikçi tasarımlarıyla öne çıkan bu seri, dönüştürülebilir ve taşınabilir oyun dizüstü bilgisayarları sunar. Hem oyun oynamak hem de içerik üretmek için kullanılabilirler.
 
-#### 2. TUF Gaming Serisi
+#### TUF Gaming Serisi
 
 TUF Gaming serisi, daha uygun fiyatlı ancak yine de yüksek performanslı oyun dizüstü bilgisayarları sunar. Dayanıklı tasarımları ve güçlü donanımlarıyla dikkat çeken bu seri, oyunculara mükemmel bir fiyat/performans oranı sunar.
 
-#### 3. ASUS Gaming Serisi
+#### ASUS Gaming Serisi
 
 ASUS'un bu serisi, daha giriş seviyesi oyun dizüstü bilgisayarlarını içerir. Temel oyun ihtiyaçlarını karşılamak için yeterli performansı sunan bu seri, bütçe dostu seçenekler arayan oyuncular için idealdir.
 
@@ -277,22 +276,22 @@ ASUS'un bu serisi, daha giriş seviyesi oyun dizüstü bilgisayarlarını içeri
 
 ### MSI
 
-#### 1. Titan Serisi:
+#### Titan Serisi
 En üst düzey performansı ve en iyi özellikleri sunan amiral gemisi modellerdir.
 
-#### 2. Raider Serisi:
+#### Raider Serisi
 Yüksek performanslı ve şık tasarımlı dizüstü bilgisayarlardır.
 
-#### 3. Stealth Serisi:
+#### Stealth Serisi
 İnce ve hafif tasarımlarıyla dikkat çeken, taşınabilirlik ve performansı bir araya getiren modellerdir.
 
-#### 4. Pulse Serisi:
+#### Pulse Serisi
 Oyunculara yüksek performans ve uygun fiyatı bir arada sunan dengeli modellerdir.
 
-#### 5. Katana Serisi:
+#### Katana Serisi
 Daha uygun fiyatlı olmasına rağmen oyun performansı sunan giriş seviyesi modellerdir.
 
-#### 6. Cyborg Serisi:
+#### Cyborg Serisi:
 Farklı ve özgün tasarımlarıyla dikkat çeken oyuncu dizüstü bilgisayarlarıdır.
 
 
