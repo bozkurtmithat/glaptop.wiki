@@ -230,6 +230,130 @@ Bellek ile ilgili Özet gçemek gerkirse, eğer sisteminiz DDR4 destekliyorsa, *
 
 Oyunlar ve diğer dosyalar için yeterli depolama alanına ihtiyacınız vardır. SSD (Solid State Drive) depolama birimleri, HDD'lere (Hard Disk Drive) göre çok daha hızlıdır. Bu nedenle, oyun laptopunda en az 512 GB SSD veya tercihen 1 TB SSD tercih etmeniz önerilir.
 
+
+**Depolama Türleri Nelerdir?**  
+Bilgisayarlarda kullanılan depolama birimleri, hız, kapasite ve dayanıklılık açısından farklılık gösterir. Günümüzde en yaygın kullanılan depolama türleri şunlardır:
+
+#### **1. HDD (Hard Disk Drive) - Mekanik Diskler**  
+HDD’ler, manyetik diskler ve döner bir okuma/yazma kafası kullanarak verileri saklayan geleneksel depolama aygıtlarıdır.
+
+- **Avantajları:**  
+  - **Yüksek kapasite** (1 TB - 20 TB).  
+  - **Düşük maliyet** (GB başına daha ucuz).  
+- **Dezavantajları:**  
+  - **Düşük hız** (Genellikle 5400 RPM veya 7200 RPM).  
+  - **Fiziksel olarak hassas** (darbeye karşı duyarlı).  
+  - **Yüksek güç tüketimi ve gürültü.**  
+- **Kullanım Alanı:** Arşivleme, büyük veri depolama, yedekleme.  
+- **Gaming Laptop için Uygun mu?** ❌ **Hayır.** Oyunlarda uzun yükleme süreleri ve düşük performans nedeniyle önerilmez.
+
+---
+
+#### **2. SSD (Solid State Drive) - Katı Hal Sürücüleri**  
+SSD’ler, hareketli parçalara sahip olmayan, NAND flash bellek kullanarak veri depolayan hızlı ve dayanıklı depolama birimleridir.
+
+- **Avantajları:**  
+  - **Çok yüksek hızlar** (HDD’ye kıyasla 5-20 kat daha hızlı).  
+  - **Sessiz çalışma ve düşük güç tüketimi.**  
+  - **Mekanik bileşen olmadığı için darbelere dayanıklı.**  
+- **Dezavantajları:**  
+  - **Daha pahalı** (GB başına maliyet HDD’ye göre daha yüksek).  
+
+##### **SSD Türleri:**  
+- **SATA SSD**  
+  - Geleneksel **SATA III** bağlantısını kullanır.  
+  - **Hız:** 500-550 MB/s (HDD’ye göre 5 kat hızlı).  
+  - **Uygunluk:** Eski sistemlere bile takılabilir.  
+  - **Gaming Laptop için Uygun mu?** ✅ **Evet ama en iyi seçenek değil.**  
+
+- **NVMe SSD (PCIe SSD)**  
+  - **PCIe arabirimi** üzerinden bağlanır, SATA’dan çok daha hızlıdır.  
+  - **Hız:** **Gen 3:** 3000-3500 MB/s, **Gen 4:** 5000-7500 MB/s, **Gen 5:** 10.000 MB/s ve üzeri.  
+  - **Uygunluk:** Yeni nesil sistemlere uygundur, daha hızlı yükleme süreleri ve genel sistem performansı sunar.  
+  - **Gaming Laptop için Uygun mu?** ✅ **Kesinlikle evet.** **Önerilen standart depolama türüdür.**  
+
+---
+
+#### **3. SSHD (Solid State Hybrid Drive) - Hibrit Diskler**  
+HDD ve SSD’nin birleşimi olan SSHD’ler, küçük bir SSD bölümü ve büyük bir HDD içerir. En sık kullanılan verileri SSD kısmına kaydederek daha hızlı erişim sağlar. **Gaming Laptop için Uygun mu?** ❌ **Hayır.**
+
+#### **4. eMMC (Embedded MultiMediaCard) - Gömülü Hafıza**  
+Daha çok telefonlar, tabletler ve giriş seviyesi laptoplarda kullanılan, SSD benzeri ama daha yavaş bir teknolojidir. **Gaming Laptop için Uygun mu?** ❌ **Kesinlikle hayır.**
+
+### **Güncel Gaming Laptoplarda Hangi Tür Depolama Kullanılmalı?**  
+Gaming laptoplar için **NVMe SSD** en iyi seçenektir. Modern oyunlarda hızlı yükleme süreleri, daha iyi performans ve düşük gecikme süresi sağlar.
+
+#### **Önerilen Depolama Seçenekleri:**  
+1. **Minimum Seviye:**  
+   - **512 GB NVMe SSD (Gen 3 veya Gen 4).**  
+   - Daha fazla oyun yüklemek için harici bir HDD veya SATA SSD eklenebilir.  
+
+2. **Orta Seviye:**  
+   - **1 TB NVMe SSD (Gen 4).**  
+   - Daha fazla oyun ve medya depolamak için ek 2 TB HDD.  
+
+3. **Üst Seviye - Profesyonel Gaming:**  
+   - **2 TB NVMe SSD (Gen 4 veya Gen 5).**  
+   - Ek olarak 4 TB veya daha büyük bir harici HDD yedekleme ve arşivleme için kullanılabilir.  
+
+#### **Önerilen NVMe SSD Modelleri:**  
+- **Samsung 980 Pro (PCIe 4.0)**
+- **WD Black SN850X (PCIe 4.0)**
+- **Crucial P5 Plus (PCIe 4.0)**
+- **Seagate FireCuda 530 (PCIe 4.0)**
+- **Kingston KC3000 (PCIe 4.0)**
+
+---
+### **NVMe Depolama Türleri Nelerdir?**  
+
+NVMe (Non-Volatile Memory Express), PCIe arabirimini kullanarak geleneksel SATA SSD’lere göre **çok daha yüksek hızlar** ve düşük gecikme süresi sunan bir depolama teknolojisidir. NVMe SSD’ler, özellikle **gaming, içerik üretimi, veri analizi ve yüksek hızlı uygulamalar** için tercih edilir.  
+
+NVMe depolama çözümleri farklı **nesiller (PCIe 3.0, 4.0, 5.0), fiziksel formatlar (M.2, U.2, PCIe kart), ve kullanım alanlarına** göre kategorize edilebilir.
+
+---
+
+#### **1. NVMe Türleri (Bağlantı Arabirimine Göre)**  
+
+##### **a) PCIe Nesillerine Göre NVMe SSD'ler**  
+NVMe SSD’ler **PCI Express (PCIe) arabirimini** kullanır ve hızları nesillerine göre değişir:
+
+| **NVMe Nesli** | **Maks. Bant Genişliği** | **Maks. Okuma/Yazma Hızı** | **Uyumluluk** |
+|--------------|----------------------|--------------------|--------------|
+| **PCIe 3.0 x4** | 4 GB/s | ~3000-3500 MB/s | Çoğu eski ve yeni sistemde desteklenir. |
+| **PCIe 4.0 x4** | 8 GB/s | ~5000-7500 MB/s | AMD Ryzen 3000 serisi ve Intel 11. Nesil sonrası destekler. |
+| **PCIe 5.0 x4** | 16 GB/s | ~10.000-14.000 MB/s | En yeni sistemlerde (Intel 12. Nesil sonrası, AMD Ryzen 7000 sonrası) desteklenir. |
+| **PCIe 6.0 (Gelecek)** | 32 GB/s | ~20.000 MB/s üzeri | 2025 ve sonrası için planlanıyor. |
+
+✅ **Önerilen:** **Gaming ve genel kullanım için PCIe 4.0 NVMe SSD’ler ideal seçimdir.** PCIe 5.0 şu an için **çok hızlı ama pahalı**, PCIe 3.0 ise **daha uygun fiyatlı ancak biraz daha yavaş** kalabilir.
+
+##### **b) NVMe SSD'lerin Fiziksel Formatlarına Göre Çeşitleri**  
+
+1. **M.2 NVMe SSD** : **Günümüzün en yaygın NVMe SSD formatıdır.**  
+
+- **Boyut:** 22 mm genişlik, 42 mm, 80 mm veya 110 mm uzunluk (en yaygın olanı **M.2 2280**).  
+- **Bağlantı:** PCIe Gen 3, Gen 4 veya Gen 5 destekler.  
+- **Avantajları:** Küçük, hızlı ve enerji verimli.  
+- **Dezavantajları:** Aşırı ısınabilir, soğutucu gerekebilir.  
+- **Önerilen Kullanım:** **Gaming laptoplar, masaüstü bilgisayarlar, iş istasyonları.**  
+- **Örnek Modeller:** : Samsung 980 Pro (PCIe 4.0), WD Black SN850X (PCIe 4.0), Crucial T700 (PCIe 5.0)  
+
+2. **U.2 NVMe SSD**:  Daha çok sunucular ve iş istasyonları için kullanılır. Bunu geçiyoruz.
+
+3. **PCIe Add-in Card (AIC) NVMe SSD**: Doğrudan anakartın PCIe yuvasına takılan kart formatındaki SSD’lerdir. Laptop için uygun değil.
+
+- **Boyut:** **Ekran kartı gibi PCIe yuvasına takılır.**  
+- **Bağlantı:** PCIe 3.0/4.0/5.0 x4 veya x8 arabirimi.  
+- **Avantajları:** Çok yüksek hız, daha iyi soğutma.  
+- **Dezavantajları:** Yüksek fiyat, sadece masaüstü bilgisayarlarda kullanılabilir.  
+- **Önerilen Kullanım:** **Profesyonel iş istasyonları, yüksek hız isteyen kullanıcılar.**  
+
+🔹 **Örnek Modeller:**  
+- Kingston KC1000  
+- Intel Optane SSD 905P  
+
+#### **2. NVMe SSD Seçerken Nelere Dikkat Edilmeli?**  
+M.2 PCIe 4.0 SSD ve 1 TB (veya 2TB) bizim işimizi görecektir. Bazı modeller ısınam sorunu için  heatsink (soğutucu) özelliğine sahiptir. DRAM Cache'li SSD’ler daha iyi performans sunar. DRAM Cache özellikli bakacağız.
+
 ### 6. Ekran
 
 Oyun deneyimini etkileyen önemli bir faktördür. Yüksek çözünürlüklü (örneğin: 1920x1080 veya daha yüksek) ve yüksek yenileme hızlı (örneğin: 144Hz veya daha yüksek) bir ekran, oyunları daha keyifli hale getirir. Boyutu size kalmış 14" küçük olabilir. 15", 15.6", 16", 17" düşünüleblir. Yada harici bir monitor de düşünülebilir. 
