@@ -366,6 +366,35 @@ Yeterli sayıda USB bağlantı noktası, HDMI bağlantı noktası ve diğer bağ
 
 Oyun laptopları genellikle yüksek performanslı oldukları için pil ömrü kısa olabilir. Ancak, günlük kullanım için yeterli pil ömrüne sahip bir model seçmeye çalışın.
 
+#### **Fiziksel Form Faktörü:**  
+- Laptop bataryaları genellikle **çıkartılabilir (eski nesil) veya dahili (yeni nesil)** olarak tasarlanır.  
+- **Çıkartılabilir bataryalar:** Genellikle **standart tasarımlara** sahiptir ve farklı markalar için **uyumlu üçüncü parti bataryalar** üretilebilir.  
+- **Dahili bataryalar:** Marka ve modele özel olup, değişimi daha zor olabilir.  
+
+#### **Batarya Teknolojisi (Kimyasal Yapı):**  
+- **Lityum-İyon (Li-Ion)**: En yaygın kullanılan batarya türü, hafif ve uzun ömürlüdür.  
+- **Lityum-Polimer (Li-Po)**: Daha ince ve hafif tasarımlar için tercih edilir, genellikle **premium laptoplarda bulunur.**  
+
+#### **Voltaj ve Kapasite Standartları:**  
+- **Voltaj (V):** Genellikle **10.8V, 11.1V, 14.8V veya 15.2V** arasında değişir.  
+- **Kapasite (mAh veya Wh):** Bataryanın ne kadar enerji depolayabildiğini belirler. **Önerilen değer: 4000mAh ve üzeri.**  
+
+#### **Batarya Hücre Sayısı:**  
+- 3 hücreli (daha düşük kapasite)  
+- 4 hücreli  
+- **6 hücreli (standart iyi bir performans sunar)**  
+- 9 hücreli veya daha fazla (yüksek kapasite, uzun kullanım süresi sağlar)  
+
+📌 **Önemli:** **Yanlış voltaj veya bağlantıya sahip bir batarya kullanmak laptopa zarar verebilir.** Her zaman üreticinin verdiği değerlere uygun batarya seçilmelidir.
+
+🎮 **Gaming laptoplar** genellikle **yüksek güç tükettiğinden**, batarya performansı önemlidir.  
+
+🔹 **Önerilen Batarya Özellikleri:**  
+- **Min. 6 hücreli, 5000 mAh veya üzeri kapasite**  
+- **Lityum-İyon (Li-Ion) tercih edilmeli**  
+- **Mümkünse 90Wh veya üzeri bataryalar seçilmeli**  
+
+🎯 **Gaming laptoplar için batarya süresi genellikle 2-5 saat arasında değişir.** Ancak oyun sırasında batarya performansı düşük olacağı için **prizden kullanım önerilir.**  
 ### 9. Soğutma Sistemi
 
 Oyun laptopları, yüksek performanslı bileşenler nedeniyle ısınabilir. İyi bir soğutma sistemi, laptopun performansını korur ve ömrünü uzatır. Bu nedenle, iyi bir soğutma sistemine sahip bir laptop seçmeye özen gösterin.
