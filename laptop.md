@@ -394,7 +394,20 @@ Oyun laptopları genellikle yüksek performanslı oldukları için pil ömrü k�
 - **Lityum-İyon (Li-Ion) tercih edilmeli**  
 - **Mümkünse 90Wh veya üzeri bataryalar seçilmeli**  
 
-🎯 **Gaming laptoplar için batarya süresi genellikle 2-5 saat arasında değişir.** Ancak oyun sırasında batarya performansı düşük olacağı için **prizden kullanım önerilir.**  
+**Gaming laptoplar için batarya süresi genellikle 2-5 saat arasında değişir.** Ancak oyun sırasında batarya performansı düşük olacağı için **prizden kullanım önerilir.**  
+
+#### **Batarya Ömrünü Koruma Stratejileri**  
+
+**Uzun süreli prizde kullanım için:**  
+- **Batarya dolduğunda sistem doğrudan adaptörden güç aldığı için çıkarmaya gerek yoktur.**  
+- **Bazı laptoplarda (Lenovo, ASUS, Dell) batarya şarj limiti ayarlanabilir (örn. %80'e kadar şarj).**  
+- **Aşırı ısınmayı önlemek için laptopu iyi havalandırılan bir ortamda kullanın.**  
+
+Günümüz laptopları batarya doluyken prizden direkt güç alır. Ancak batarya koruma modları varsa bunları etkinleştirmek uzun ömür sağlar. Eğer adaptör yetersizse, sistem bazen bataryadan ek güç çekebilir.
+
+**Öneri:** **Eğer prizde kullanıyorsanız, bataryayı uzun süreli boşaltıp doldurmayın. Bataryanın sağlığını korumak için laptopun güç yönetim ayarlarından "Maksimum Şarj %80" gibi seçenekleri kullanabilirsiniz.**
+
+
 ### 9. Soğutma Sistemi
 
 Oyun laptopları, yüksek performanslı bileşenler nedeniyle ısınabilir. İyi bir soğutma sistemi, laptopun performansını korur ve ömrünü uzatır. Bu nedenle, iyi bir soğutma sistemine sahip bir laptop seçmeye özen gösterin.
