@@ -356,13 +356,108 @@ M.2 PCIe 4.0 SSD ve 1 TB (veya 2TB) bizim işimizi görecektir. Bazı modeller �
 
 ### 6. Ekran
 
-Oyun deneyimini etkileyen önemli bir faktördür. Yüksek çözünürlüklü (örneğin: 1920x1080 veya daha yüksek) ve yüksek yenileme hızlı (örneğin: 144Hz veya daha yüksek) bir ekran, oyunları daha keyifli hale getirir. Boyutu size kalmış 14" küçük olabilir. 15", 15.6", 16", 17" düşünüleblir. Yada harici bir monitor de düşünülebilir. 
+Oyun deneyimini etkileyen önemli bir faktördür. Yüksek çözünürlüklü (örneğin: 1920x1080 veya daha yüksek) ve yüksek yenileme hızlı (örneğin: 144Hz veya daha yüksek) bir ekran, oyunları daha keyifli hale getirir. Boyutu size kalmış 14" küçük olabilir. 15", 15.6", 16", 17" düşünüleblir. Yada harici bir monitor de düşünülebilir.
 
-### 7. Bağlantı Noktaları
+### **Gaming Laptop Ekran Özellikleri Nasıl Olmalı?**  
 
-Yeterli sayıda USB bağlantı noktası, HDMI bağlantı noktası ve diğer bağlantı noktalarının bulunması önemlidir. Bu sayede, harici cihazları kolayca bağlayabilirsiniz.
+Gaming laptoplarda ekran kalitesi, oyun deneyimi için **çözünürlük, yenileme hızı, tepki süresi, panel tipi ve renk doğruluğu** gibi faktörlere bağlıdır. İyi bir ekran, akıcı ve detaylı bir görüntü sunarken **göz yorgunluğunu azaltır ve tepki süresini iyileştirir.**  
+
+---
+
+## **1. Temel Ekran Özellikleri**  
+
+| **Özellik** | **Önerilen Değerler** | **Açıklama** |
+|-------------|----------------------|--------------|
+| **Ekran Boyutu** | **15.6" veya 17.3"** | 15.6" daha taşınabilir, 17.3" daha geniş ve detaylı görüntü sunar. |
+| **Çözünürlük** | **En az 1920x1080 (FHD), tercihen 2560x1440 (QHD) veya 3840x2160 (4K)** | Daha yüksek çözünürlük, daha keskin görüntü sağlar ancak GPU’ya yük bindirir. |
+| **Yenileme Hızı (Hz)** | **En az 144Hz, tercihen 240Hz veya 360Hz** | Daha yüksek Hz, daha akıcı bir oyun deneyimi sunar (özellikle FPS oyunlarında önemlidir). |
+| **Tepki Süresi (ms)** | **En fazla 3ms, tercihen 1ms** | Daha düşük tepki süresi, daha az ghosting ve daha net görüntü sağlar. |
+| **Panel Teknolojisi** | **IPS veya Mini-LED (Tercih Edilen), OLED (Alternatif)** | IPS geniş görüş açısı ve doğru renkler sunar. Mini-LED daha parlak olabilir. |
+| **Parlaklık (nits)** | **En az 300 nits, tercihen 400+ nits** | Daha parlak ekran, iyi görüntü sağlar (HDR içerikler için önemlidir). |
+| **Renk Gamı** | **%100 sRGB, tercihen %100 DCI-P3** | Daha geniş renk gamı, daha iyi renk doğruluğu sunar. |
+| **G-Sync / FreeSync** | **G-Sync (NVIDIA) veya FreeSync (AMD)** | Ekran yırtılmasını (tearing) önler, oyunları daha akıcı hale getirir. |
+
+---
+
+## **2. Yenileme Hızı (Hz) ve Çözünürlük Seçimi**  
+
+📌 **Hangi oyunları oynadığınıza bağlı olarak ideal ekranı seçmelisiniz:**  
+
+| **Oyun Türü** | **Çözünürlük** | **Yenileme Hızı** |
+|--------------|--------------|------------------|
+| **FPS, MOBA, Battle Royale (CS2, Valorant, Apex, COD, LoL)** | **1080p veya 1440p** | **En az 144Hz, tercihen 240Hz veya 360Hz** |
+| **Açık Dünya, Hikâye, RPG (Cyberpunk, RDR2, The Witcher 3)** | **1440p veya 4K** | **60Hz - 144Hz yeterli** |
+| **Simülasyon, Strateji (Cities Skylines, Total War, Civilization VI)** | **1440p veya 4K** | **60Hz - 120Hz yeterli** |
+
+🛑 **Önemli Not:**  
+- **144Hz - 240Hz arası yenileme hızları, özellikle FPS oyunları için idealdir.**  
+- **4K ekranlar daha iyi görüntü sunar ama daha fazla GPU gücü gerektirir.** RTX 40 serisi gibi güçlü bir GPU'nuz yoksa **4K yerine 1440p ekran daha mantıklıdır.**  
+
+---
+
+## **3. Panel Teknolojisi: IPS vs OLED vs Mini-LED**  
+
+| **Panel Türü** | **Avantajları** | **Dezavantajları** |
+|---------------|---------------|------------------|
+| **IPS (En Yaygın)** | Geniş görüş açısı, iyi renk doğruluğu, uygun fiyat | Daha düşük kontrast, siyahlar tam siyah değil |
+| **OLED** | Mükemmel siyahlar, canlı renkler, yüksek kontrast | Daha pahalı, statik görüntülerde yanma (burn-in) riski |
+| **Mini-LED** | IPS’ten daha parlak, kontrast daha iyi, HDR destekli | Daha pahalı, OLED kadar iyi siyahlar sunmaz |
+
+🔹 **IPS paneller genellikle en iyi genel kullanım dengesini sunar.**  
+🔹 **OLED ekranlar renkler ve kontrast açısından harikadır ama burn-in riski olabilir.**  
+🔹 **Mini-LED paneller en yeni teknoloji olup daha iyi parlaklık ve HDR sunar.**  
+
+---
+
+## **4. G-Sync & FreeSync Destekleri**  
+
+🎮 **G-Sync (NVIDIA) ve FreeSync (AMD)**, ekran kartı ile ekranın uyumlu çalışmasını sağlayarak **yırtılma (screen tearing) ve takılmaları önler.**  
+
+✔ **NVIDIA ekran kartı varsa:** **G-Sync destekli ekran alın.**  
+✔ **AMD ekran kartı varsa:** **FreeSync destekli ekran tercih edin.**  
+✔ **G-Sync Compatible monitörler FreeSync’i de destekleyebilir.**  
+
+⏳ **Eğer FPS veya hızlı hareket eden oyunlar oynuyorsanız, G-Sync / FreeSync destekli ekranlar oyun deneyiminizi iyileştirir.**  
+
+---
+
+## **5. HDR ve Parlaklık**  
+
+🟢 **HDR (High Dynamic Range)** destekli ekranlar, daha iyi renkler ve kontrast sunar.  
+
+📌 **Önerilen HDR seviyeleri:**  
+- **HDR 400:** Temel HDR desteği  
+- **HDR 600 - HDR 1000:** Daha iyi parlaklık ve renkler  
+- **OLED veya Mini-LED paneller HDR içerikler için daha uygundur.**  
+
+---
+
+## **6. Gaming Laptop İçin En İyi Ekran Seçimi (Özet)**  
+
+1️⃣ **FPS ve hızlı oyunlar oynuyorsanız:**  
+✅ **1080p veya 1440p, en az 144Hz (tercihen 240Hz veya 360Hz), 1ms tepki süresi**  
+✅ **IPS veya Mini-LED panel, G-Sync veya FreeSync desteği**  
+
+2️⃣ **Açık dünya, RPG, hikâye tabanlı oyunlar oynuyorsanız:**  
+✅ **1440p veya 4K, 120Hz - 144Hz yeterli olabilir**  
+✅ **IPS, Mini-LED veya OLED panel tercih edilebilir**  
+
+3️⃣ **Genel kullanım ve taşınabilirlik için:**  
+✅ **15.6" 1440p 144Hz IPS ekran, en iyi taşınabilir ve performans dengesi sunar.**  
+
+---
+
+## **Sonuç: Gaming Laptop İçin En İdeal Ekran Hangisi?**  
+
+🎯 **En iyi denge:** **15.6" veya 17.3", 1440p çözünürlük, 165Hz veya 240Hz yenileme hızı, 1-3ms tepki süresi, IPS veya Mini-LED panel, G-Sync / FreeSync destekli.**  
+
+💡 **Eğer FPS oyunları oynuyorsanız, 240Hz veya 360Hz tercih edin.**  
+💡 **Hikâye oyunları ve sinematik deneyim için 4K OLED ekranlar daha iyidir ama pahalıdır.**  
+💡 **Eğer bütçe önemliyse, 144Hz 1080p IPS panelli bir ekran da gayet yeterlidir.**  
+
+🚀 **Son öneri:** **Yüksek yenileme hızı ve düşük tepki süresi, oyun performansınızı artırır. O yüzden en az 144Hz yenileme hızına sahip bir ekran tercih edin!**
 	
-### 8. Pil Ömrü
+### 7. Pil Ömrü
 
 Oyun laptopları genellikle yüksek performanslı oldukları için pil ömrü kısa olabilir. Ancak, günlük kullanım için yeterli pil ömrüne sahip bir model seçmeye çalışın.
 
@@ -408,9 +503,112 @@ Günümüz laptopları batarya doluyken prizden direkt güç alır. Ancak batary
 **Öneri:** **Eğer prizde kullanıyorsanız, bataryayı uzun süreli boşaltıp doldurmayın. Bataryanın sağlığını korumak için laptopun güç yönetim ayarlarından "Maksimum Şarj %80" gibi seçenekleri kullanabilirsiniz.**
 
 
+### 8. Bağlantı Noktaları
+
+Yeterli sayıda USB bağlantı noktası, HDMI bağlantı noktası ve diğer bağlantı noktalarının bulunması önemlidir. Bu sayede, harici cihazları kolayca bağlayabilirsiniz.
+
 ### 9. Soğutma Sistemi
 
 Oyun laptopları, yüksek performanslı bileşenler nedeniyle ısınabilir. İyi bir soğutma sistemi, laptopun performansını korur ve ömrünü uzatır. Bu nedenle, iyi bir soğutma sistemine sahip bir laptop seçmeye özen gösterin.
+
+### **Gaming Laptoplarda Soğutma Sistemleri: Nelere Dikkat Etmelisiniz?**  
+
+Gaming laptoplar yüksek performans gerektirdiği için **iyi bir soğutma sistemi olmazsa, işlemci (CPU) ve ekran kartı (GPU) aşırı ısınır, performans düşer (thermal throttling) ve bileşenlerin ömrü kısalır.** Bu yüzden **alırken ve kullanırken soğutma sistemine dikkat etmek çok önemlidir.**  
+
+---
+
+## **1. Gaming Laptoplarda Soğutma Çeşitleri**  
+
+💨 **Gaming laptoplarda kullanılan soğutma teknolojileri şunlardır:**  
+
+| **Soğutma Türü** | **Avantajları** | **Dezavantajları** |
+|------------------|----------------|----------------|
+| **Çift Fanlı Soğutma** | Daha iyi hava akışı, düşük sıcaklık | Bazen gürültülü olabilir |
+| **Buhar Odası (Vapor Chamber)** | Daha verimli ısı dağılımı, sessiz çalışma | Genellikle premium laptoplarda bulunur, maliyetli |
+| **Sıvı Metal Termal Macun** | Isıyı hızlı iletir, sıcaklıkları düşürür | Uygulaması zor, uzun vadede bakım gerektirebilir |
+| **Gelişmiş Heatpipe (Isı Boruları)** | Isıyı dengeli dağıtır, uzun ömürlüdür | Yüksek sıcaklıklarda verimi düşebilir |
+| **Ekstra Havalandırma Delikleri** | Hava akışını artırır, soğutmayı iyileştirir | Tozlanma riski artar, düzenli bakım ister |
+| **Harici Soğutucu Padler** | Alt kısımdan ek hava sağlar | Yüksek performans gerektiren oyunlarda tek başına yeterli olmayabilir |
+
+🛑 **Önemli:**  
+- **Orta seviye gaming laptoplarda** genellikle **çift fan + ısı boruları** kullanılır.  
+- **Üst seviye modellerde** ise **buhar odası + sıvı metal termal macun** gibi gelişmiş çözümler bulunur.  
+- **Sıvı soğutmalı sistemler** bazı özel modellerde (örn. ASUS ROG Flow X13 + harici sıvı soğutucu) bulunabilir ama taşınabilirlik açısından pratik değildir.  
+
+---
+
+## **2. Alırken Soğutma Sisteminde Dikkat Edilmesi Gerekenler**  
+
+💡 **Gaming laptop alırken şu kriterleri inceleyin:**  
+
+### **🔹 1. Soğutma Tasarımı (Fan Sayısı ve Yerleşimi)**
+✔ **En az 2 fanlı sistemler tercih edilmeli**  
+✔ Fan çıkışları **arkada ve yanlarda olmalı** (alt kısımda tek çıkış varsa ısı birikimi olabilir)  
+✔ **Çok ince kasalı laptoplar genellikle daha fazla ısınır** çünkü hava akışı daha sınırlıdır  
+
+🎯 **Öneri:** **Geniş hava çıkışları olan ve fanların iyi yerleştirildiği modeller tercih edilmelidir.**  
+
+---
+
+### **🔹 2. Isı Borusu (Heatpipe) ve Buhar Odası (Vapor Chamber) Kullanımı**  
+✔ **Heatpipe sayısı ne kadar fazlaysa o kadar iyi!**  
+✔ Üst seviye laptoplarda **buhar odası (vapor chamber) daha iyi ısı dağılımı sağlar.**  
+✔ **Bakır ısı boruları, alüminyuma göre daha iyi ısı iletir.**  
+
+🎯 **Öneri:** **5+ ısı borusu ve genişletilmiş vapor chamber sistemleri daha verimlidir.**  
+
+---
+
+### **🔹 3. Termal Macun ve Soğutma Teknolojileri**  
+✔ **Sıvı metal termal macun** (Liquid Metal) bazı premium modellerde kullanılır ve ısıyı daha iyi iletir.  
+✔ **Standart termal macun** yerine **grafen bazlı veya yüksek iletkenlikli macunlar** daha uzun ömürlüdür.  
+
+🎯 **Öneri:** **Sıvı metal termal macun kullanılan modeller genellikle daha iyi soğutma sunar.**  
+
+---
+
+### **🔹 4. Fan Gürültüsü (dB Seviyesi)**
+✔ Fanlar **yüksek RPM’de (dönüş hızı) daha fazla gürültü yapabilir.**  
+✔ **Sessiz çalışma modu olan laptoplar daha iyi kullanıcı deneyimi sunar.**  
+✔ **Yüksek devirde çalışan küçük fanlar yerine, büyük ve yavaş dönen fanlar daha iyi olabilir.**  
+
+🎯 **Öneri:** **Fan hızı manuel ayarlanabilen ve sessiz mod desteği olan modelleri tercih edin.**  
+
+---
+
+### **🔹 5. Kasa Malzemesi ve Hava Kanalları**
+✔ **Metal kasalar (alüminyum, magnezyum gibi) ısıyı daha iyi dağıtır.**  
+✔ **Plastik kasalar daha ucuz olabilir ama genellikle daha fazla ısınır.**  
+✔ **Hava giriş çıkış deliklerinin sayısı önemli, tıkanmış veya yetersiz hava delikleri ısınmaya neden olabilir.**  
+
+🎯 **Öneri:** **Alüminyum kasa ve geniş hava çıkışları olan bir laptop seçin.**  
+
+---
+
+## **3. Gaming Laptop Kullanırken Isınmayı Önleme Yöntemleri**  
+
+🔥 **Gaming laptopu aldıktan sonra aşırı ısınmayı önlemek için şu yöntemleri kullanabilirsiniz:**  
+
+✅ **Laptopu düz ve hava alabileceği bir yüzeye koyun.**  
+✅ **Fan hızını kontrol eden yazılımlar (MSI Afterburner, ASUS Armoury Crate vb.) kullanın.**  
+✅ **Gereksiz arka plan uygulamalarını kapatın (CPU ve GPU yükünü azaltır).**  
+✅ **Güncellemeleri ve sürücüleri düzenli kontrol edin (özellikle GPU ve BIOS güncellemeleri önemlidir).**  
+✅ **Harici soğutucu padler (Cooling Pad) kullanarak alt hava akışını iyileştirin.**  
+✅ **Laptopun hava çıkışlarını ve fanlarını düzenli temizleyin (tozlar ısıyı artırır).**  
+✅ **Eğer cihaz destekliyorsa, batarya şarjını sınırlayarak (örneğin %80) bataryanın aşırı ısınmasını önleyin.**  
+
+---
+
+## **Sonuç: Gaming Laptop İçin En İdeal Soğutma Sistemi Nasıl Olmalı?**  
+
+🔥 **İyi bir gaming laptop soğutma sistemi için şunlara dikkat edin:**  
+✔ **Çift veya üçlü fan tasarımı** (hava çıkışı arkada ve yanda olmalı)  
+✔ **5 veya daha fazla ısı borusu (bakır olması avantaj sağlar)**  
+✔ **Buhar odası (Vapor Chamber) ve sıvı metal termal macun tercih edilmeli**  
+✔ **Sessiz mod veya fan hız kontrolü olmalı**  
+✔ **Havalandırma delikleri geniş olmalı ve kasa metal olursa daha iyi ısı dağıtır**  
+
+🎯 **Eğer aşırı ısınan bir laptop alırsanız, oyun oynarken sıcaklıklar 90°C üzerine çıkabilir ve bu uzun vadede performansı düşürür.** Bu yüzden **soğutması güçlü bir model seçmek, laptopun ömrünü uzatır ve oyun performansını artırır.** 🚀
 
 ### 10. Klavye ve Touchpad
 
