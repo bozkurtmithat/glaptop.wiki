@@ -192,3 +192,148 @@ Bir Solr uygulamasının yapılandırılmasında şunlar dikkate alınmalıdır:
 Tüm bu faktörleri akılda tutarak, bir Solr dağıtımının planlama aşamalarında, arama uygulamasının örnek sorgular için döndürmesi gerektiğini düşündüğünüz yanıt türlerinin taslağını çıkarmak genellikle yararlı olur. Uygulama kurulup çalışmaya başladıktan sonra, odak grupları, kurum içi testler, [TREC(http://trec.nist.gov/) testleri ve A/B testleri gibi bir dizi test metodolojisi kullanarak uygulamanın yapılandırmasını kullanıcıların ihtiyaçlarını en iyi şekilde karşılayacak şekilde ayarlayabilirsiniz.
 
 Alaka düzeyi hakkında daha fazla bilgi için Grant Ingersoll'un [Debugging Search Application Relevance Issues](https://lucidworks.com/post/debugging-search-application-relevance-issues/) başlıklı blog yazısına bakın.
+
+## Quick Start
+
+Hızlı başlangış için  Apache Solr Belgelerindeki yönergeler takip edilmiştir.
+
+1. [Apache Solr Download](https://solr.apache.org/downloads.html) sitesinden binary release veya Docker image indirilir. Deneme amaçlı ben binary realase indirdim. 
+
+2.  Aşağıdaki komut ile dizine genişletildi. 
+
+```sh
+tar -xzf solr-{solr-full-version}.tgz
+cd solr-{solr-full-version}/
+```
+
+3. Şimdi zookeepr (built-in geliyor. Ayrı kurulum yapmayacağız.) ve 2 solr nodu ayağa kaldıralım. Sitedeki örnekte 2 shard olduğu için 2 node gerekiyor. 
+
+```sh
+# bu komut ilk nodu ve zookeper'ı ayağa kaldırır.  ilk nodeun servis portu 
+bin/solr start -c
+
+#ikinci solr instance'ını ayağa kaldıralım. aynı makinede çalıştıracağımız için port veriyoruz. 
+bin/solr start -c -z localhost:9983 -p 8984
+'''
+
+4. Collection oluşturma
+
+```sh
+curl --request POST \
+--url http://localhost:8983/api/collections \
+--header 'Content-Type: application/json' \
+--data '{
+  "name": "techproducts",
+  "numShards": 1,
+  "replicationFactor": 1
+}'
+```
+
+5. Şema tanımla
+
+```sh
+ curl --request POST \
+  --url http://localhost:8983/api/collections/techproducts/schema \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "add-field": [
+    {"name": "name", "type": "text_general", "multiValued": false},
+    {"name": "cat", "type": "string", "multiValued": true},
+    {"name": "manu", "type": "string"},
+    {"name": "features", "type": "text_general", "multiValued": true},
+    {"name": "weight", "type": "pfloat"},
+    {"name": "price", "type": "pfloat"},
+    {"name": "popularity", "type": "pint"},
+    {"name": "inStock", "type": "boolean", "stored": true},
+    {"name": "store", "type": "location"}
+  ]
+}'
+```
+
+5. Bi kaç belgeyi indekleyelim
+
+```sh
+# tek bir belgeyi indeksleyelim
+curl --request POST \
+  --url 'http://localhost:8983/api/collections/techproducts/update' \
+  --header 'Content-Type: application/json' \
+  --data '  {
+    "id" : "978-0641723445",
+    "cat" : ["book","hardcover"],
+    "name" : "The Lightning Thief",
+    "author" : "Rick Riordan",
+    "series_t" : "Percy Jackson and the Olympians",
+    "sequence_i" : 1,
+    "genre_s" : "fantasy",
+    "inStock" : true,
+    "price" : 12.50,
+    "pages_i" : 384
+  }'
+```
+
+Aynı istekte birden fazla belge indekslenebilir:
+
+```sh
+curl --request POST \
+  --url 'http://localhost:8983/api/collections/techproducts/update' \
+  --header 'Content-Type: application/json' \
+  --data '  [
+  {
+    "id" : "978-0641723445",
+    "cat" : ["book","hardcover"],
+    "name" : "The Lightning Thief",
+    "author" : "Rick Riordan",
+    "series_t" : "Percy Jackson and the Olympians",
+    "sequence_i" : 1,
+    "genre_s" : "fantasy",
+    "inStock" : true,
+    "price" : 12.50,
+    "pages_i" : 384
+  }
+,
+  {
+    "id" : "978-1423103349",
+    "cat" : ["book","paperback"],
+    "name" : "The Sea of Monsters",
+    "author" : "Rick Riordan",
+    "series_t" : "Percy Jackson and the Olympians",
+    "sequence_i" : 2,
+    "genre_s" : "fantasy",
+    "inStock" : true,
+    "price" : 6.49,
+    "pages_i" : 304
+  }
+]'
+```
+
+Belgeleri içeren bir dosya aşağıdaki şekilde indekslenebilir:
+
+```sh
+curl -H "Content-Type: application/json" \
+       -X POST \
+       -d @example/exampledocs/books.json \
+       --url 'http://localhost:8983/api/collections/techproducts/update?commit=true'
+```
+
+6. Değişikleri İşleyelim(Commit)
+
+Belgeler bir koleksiyona indekslendikten sonra, arama için hemen kullanılabilir olmazlar. Bunların aranabilir olması için bir commit işlemi (OpenSearch vb. diğer arama motorlarında refresh olarak da adlandırılır) gereklidir. Otomatik taahhütler kullanılarak taahhütler periyodik aralıklarla aşağıdaki gibi zamanlanabilir.
+
+```sh
+curl -X POST -H 'Content-type: application/json' \
+     -d '{"set-property":{"updateHandler.autoCommit.maxTime":15000}}' \
+     http://localhost:8983/api/collections/techproducts/config
+```
+7. Bazı Temel arama sorguları yapın
+
+```sh
+curl 'http://localhost:8983/solr/techproducts/select?q=name%3Alightning'
+```
+
+8. Temizleme
+
+Bu eğitim boyunca çalışırken, Solr'u durdurmak ve ortamı başlangıç noktasına geri döndürmek isteyebilirsiniz. Aşağıdaki komut satırı Solr'u durduracak ve Alıştırma 1'de oluşturulan iki düğümün her biri için dizinleri kaldıracaktır:
+
+```sh
+bin/solr stop --all && rm -Rf example/cloud/
+```
