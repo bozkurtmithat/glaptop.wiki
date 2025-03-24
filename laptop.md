@@ -230,6 +230,7 @@ Bellek ile ilgili Özet gçemek gerkirse, eğer sisteminiz DDR4 destekliyorsa, *
 
 Oyunlar ve diğer dosyalar için yeterli depolama alanına ihtiyacınız vardır. SSD (Solid State Drive) depolama birimleri, HDD'lere (Hard Disk Drive) göre çok daha hızlıdır. Bu nedenle, oyun laptopunda en az 512 GB SSD veya tercihen 1 TB SSD tercih etmeniz önerilir.
 
+![image](https://github.com/user-attachments/assets/ad66a839-d175-47e5-aa06-f70af1bb3e49)
 
 **Depolama Türleri Nelerdir?**  
 Bilgisayarlarda kullanılan depolama birimleri, hız, kapasite ve dayanıklılık açısından farklılık gösterir. Günümüzde en yaygın kullanılan depolama türleri şunlardır:
