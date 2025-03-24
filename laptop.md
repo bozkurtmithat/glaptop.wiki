@@ -230,6 +230,8 @@ Bellek ile ilgili Özet gçemek gerkirse, eğer sisteminiz DDR4 destekliyorsa, *
 
 Oyunlar ve diğer dosyalar için yeterli depolama alanına ihtiyacınız vardır. SSD (Solid State Drive) depolama birimleri, HDD'lere (Hard Disk Drive) göre çok daha hızlıdır. Bu nedenle, oyun laptopunda en az 512 GB SSD veya tercihen 1 TB SSD tercih etmeniz önerilir.
 
+Depolama cihazları bilgisayara iki arabirimden biri ile bağlanır. **SATA** veya **PCIe**. PCIe daha yeni teknolojidir. 
+
 ![image](https://github.com/user-attachments/assets/ad66a839-d175-47e5-aa06-f70af1bb3e49)
 
 **Depolama Türleri Nelerdir?**  
@@ -331,7 +333,7 @@ NVMe SSD’ler **PCI Express (PCIe) arabirimini** kullanır ve hızları nesille
 
 1. **M.2 NVMe SSD** : **Günümüzün en yaygın NVMe SSD formatıdır.**  
 
-- **Boyut:** 22 mm genişlik, 42 mm, 80 mm veya 110 mm uzunluk (en yaygın olanı **M.2 2280**).  
+- **Boyut:** 22 mm genişlik, 42 mm, 80 mm veya 110 mm uzunluk (en yaygın olanı **M.2 2280**  2280: 22 mm genişliği 80 mm uzunluğu ifade eder.).  
 - **Bağlantı:** PCIe Gen 3, Gen 4 veya Gen 5 destekler.  
 - **Avantajları:** Küçük, hızlı ve enerji verimli.  
 - **Dezavantajları:** Aşırı ısınabilir, soğutucu gerekebilir.  
@@ -351,6 +353,28 @@ NVMe SSD’ler **PCI Express (PCIe) arabirimini** kullanır ve hızları nesille
 🔹 **Örnek Modeller:**  
 - Kingston KC1000  
 - Intel Optane SSD 905P  
+
+> **M.2 Nedir?**
+> M.2, ilk olarak 2014'te tanıtılan ve PCI Express Mini Kart'ın (mSATA) yerini alan bir spesifikasyondur. Depolama cihazları (özellikle SSD'ler), Wi-Fi kartları, Bluetooth modülleri gibi bileşenler için kullanılır. Ancak günümüzde en çok SSD'lerle özdeşleşmiştir. M.2, fiziksel boyutları ve bağlantı türü açısından esneklik sunar.
+>
+> Boyutlar ve Türler
+>M.2 cihazları, genişlik ve uzunluklarına göre numaralandırılır (örneğin, 2280, 2230):
+>
+>İlk iki rakam (22) genişliği (mm), sonraki iki rakam (80) uzunluğu (mm) belirtir.
+En yaygın kullanılan boyut 2280'dir (22 mm genişlik, 80 mm uzunluk), çünkü çoğu anakart ve dizüstü bilgisayar bu boyutu destekler.
+Daha küçük cihazlar (örneğin, 2230) genellikle ultrabook'larda veya kompakt sistemlerde kullanılır.
+>Bağlantı Türleri
+>M.2 SSD'ler, iki farklı veri yolu protokolünü destekleyebilir:
+>
+>**SATA**: Geleneksel HDD ve SATA SSD'lerle aynı hız sınırlarına sahiptir (maksimum ~600 MB/s). Daha uygun fiyatlıdır ve genellikle temel kullanım için tercih edilir.
+>**NVMe (PCIe)**: PCI Express veri yolunu kullanır ve çok daha yüksek hızlar sunar (örneğin, 3500 MB/s ve üzeri). Oyun, video düzenleme gibi yüksek performans gerektiren işler için idealdir.
+>**Anahtar Türleri (Keying)**
+>M.2 yuvaları, farklı pin düzenlerine sahip "anahtar" tipleriyle gelir:
+>
+>**B Key**: SATA ve bazı PCIe x2 SSD'ler için.
+>**M Key**: PCIe x4 SSD'ler için (genellikle NVMe SSD'lerde kullanılır).
+>**B+M Key**: Hem B hem de M yuvalarıyla uyumlu, çok yönlü SSD'lerde yaygındır.
+>Anakartınızın hangi anahtar türünü desteklediğini kontrol etmeniz önemlidir.
 
 #### **2. NVMe SSD Seçerken Nelere Dikkat Edilmeli?**  
 M.2 PCIe 4.0 SSD ve 1 TB (veya 2TB) bizim işimizi görecektir. Bazı modeller ısınam sorunu için  heatsink (soğutucu) özelliğine sahiptir. DRAM Cache'li SSD’ler daha iyi performans sunar. DRAM Cache özellikli bakacağız.
