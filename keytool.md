@@ -154,4 +154,19 @@ yukarıdaki yapılandırmadaki değerleri yenisi ile değiştirebilirsiniz
     ssl_certificate     /path/to/your_combined_cert.key;
     ssl_certificate_key /path/to/your_combined_cert.key;
 ```
+
+## Linux işletim sistemine sertifikayı tanımlama
+
+```sh
+#Install the CA certificate package
+sudo apt-get install -y ca-certificates
+
+#Copy your certificate to the local CA certificates directory
+sudo cp local-ca.crt /usr/local/share/ca-certificates
+
+#Add the certificate to your trust store
+sudo update-ca-certificates
+
+#Verify that your certificate is in pem format
+sudo ls /etc/ssl/certs/ | grep local-ca
 ```
