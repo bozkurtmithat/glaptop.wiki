@@ -1,5 +1,47 @@
 # NVIDIA GPUs
 
+NVIDIA GPU'larındaki çekirdek türleri ve kullanım amaçları şunlardır:
+
+**1\. CUDA Çekirdekleri:**
+
+-   **Amaç:**
+    -   Genel amaçlı paralel hesaplama işlemleri için kullanılır.
+    -   Görüntü işleme, video düzenleme, fizik simülasyonları ve bilimsel hesaplamalar gibi çeşitli uygulamalarda kullanılır.
+    -   Derin öğrenme ve yapay zeka eğitiminde de önemli bir rol oynarlar.
+-   **Önemi:**
+    -   CUDA çekirdekleri, GPU'ların temel işlem birimleridir.
+    -   Yüksek sayıda CUDA çekirdeği, paralel hesaplama performansını artırır.
+    -   Yapay zeka işlemleri için genel olarak önemli bir faktördür.
+
+**2\. Tensor Çekirdekleri:**
+
+-   **Amaç:**
+    -   Derin öğrenme ve yapay zeka iş yüklerini hızlandırmak için özel olarak tasarlanmıştır.
+    -   Matris çarpımı gibi temel derin öğrenme işlemlerini optimize ederler.
+    -   DLSS (Derin Öğrenme Süper Örnekleme) gibi yapay zeka destekli görüntü işleme tekniklerinde kullanılırlar.
+-   **Önemi:**
+    -   Tensor çekirdekleri, yapay zeka uygulamalarında performansı önemli ölçüde artırır.
+    -   Derin öğrenme eğitim ve çıkarım süreçlerini hızlandırırlar.
+    -   Yapay zeka için çok önemlidir.
+
+**3\. RT (Ray Tracing) Çekirdekleri:**
+
+-   **Amaç:**
+    -   Gerçek zamanlı ışın izleme (ray tracing) işlemlerini hızlandırmak için kullanılır.
+    -   Oyunlarda ve 3D render uygulamalarında daha gerçekçi aydınlatma ve yansımalar sağlar.
+-   **Önemi:**
+    -   RT çekirdekleri, görsel olarak zengin uygulamalarda gerçekçiliği artırır.
+    -   Oyun ve içerik oluşturma gibi grafik yoğun uygulamalarda önemlidir.
+    -   Yapay zeka ile görsel içerik oluşturma uygulamalarında önem kazanmaktadır.
+
+**Yapay Zeka İçin Hangisi Daha Önemli?**
+
+-   Yapay zeka işlemleri için en önemli çekirdek türü **Tensor çekirdekleridir**. Derin öğrenme ve yapay zeka algoritmaları, matris çarpımı gibi yoğun hesaplama işlemleri gerektirir ve Tensor çekirdekleri bu işlemleri büyük ölçüde hızlandırır.
+-   CUDA çekirdekleride, Tensor çekirdekleri kadar önemli olmasada, yapay zeka işlemleri için önemlidir.
+-   RT çekirdekleri, yapay zeka destekli görsel uygulamalar için önemlidir, ancak genel yapay zeka iş yükleri için Tensor çekirdekleri kadar kritik değildir.
+
+## NVIDIA GPU MIMARILERI
+
 NVIDIA, grafik işlem birimleri (GPU) için yıllar içinde birçok mimari geliştirmiştir. Her mimari, belirli bir teknolojik sıçramayı temsil eder ve genellikle hem tüketici (GeForce) hem de profesyonel/veri merkezi (Quadro, Tesla, Data Center GPU’lar) pazarları için çeşitli GPU modelleri içerir. Aşağıda, NVIDIA’nın önemli mimarilerini ve bu mimarilere dayalı başlıca GPU modellerini kronolojik sırayla
 
 ### 1\. Pascal Mimari (2016)
