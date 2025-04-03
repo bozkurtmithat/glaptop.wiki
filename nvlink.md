@@ -23,6 +23,19 @@ NVLink, sunucu tasarımında daha fazla esneklik sağlamak için CPU'ların ve G
 |NVLink 4.0| 50 GT/sn | 25 GB/s |-|18|900 GB/s|	[Hopper](https://en.wikipedia.org/wiki/Hopper_(microarchitecture)) , [Nvidia Grace](https://en.wikipedia.org/wiki/Nvidia_Grace)|
 |NVLink 5.0| 100 GT/s| 50 GB/s |-| 18| 1800 GB/s|	[Blackwell](https://en.wikipedia.org/wiki/Blackwell_(microarchitecture)) , [Nvidia Grace](https://en.wikipedia.org/wiki/Nvidia_Grace)|
 
+**NVLink'in Temel Özellikleri ve Avantajları:**
+
+-   **Yüksek Bant Genişliği:**
+    -   NVLink, geleneksel PCIe (Peripheral Component Interconnect Express) veri yoluna kıyasla önemli ölçüde daha yüksek bant genişliği sunar. Bu, GPU'lar arasında çok büyük miktarda verinin çok hızlı bir şekilde aktarılmasını sağlar.
+-   **Doğrudan GPU-GPU İletişimi:**
+    -   NVLink, GPU'ların birbirleriyle doğrudan iletişim kurmasını sağlayarak işlemci (CPU) darboğazlarını azaltır. Bu, özellikle yapay zeka, derin öğrenme ve yüksek performanslı bilgi işlem (HPC) gibi yoğun veri gerektiren iş yükleri için önemlidir.
+-   **Ölçeklenebilirlik:**
+    -   NVLink, birden fazla GPU'nun tek bir birleşik sistem gibi çalışmasını sağlayarak ölçeklenebilirliği artırır. Bu, büyük ve karmaşık yapay zeka modellerinin daha hızlı eğitilmesine ve daha karmaşık simülasyonların daha hızlı çalıştırılmasına olanak tanır.
+-   **NVSwitch:**
+    -   NVIDIA, NVSwitch adı verilen bir çip kullanarak, çoklu GPU sistemlerinde NVLink bağlantılarını yönetir. Bu, GPU'lar arasında daha karmaşık ve verimli bir ağ oluşturulmasını sağlar.
+
+
+
 >**TSMC**, Taiwan Semiconductor Manufacturing Company (Tayvan Yarı İletken Üretim Şirketi) anlamına gelir. Dünyanın en büyük ve önde gelen yarı iletken dökümhanelerinden (foundry) biridir. TSMC, kendi markası altında ürün satmak yerine, NVIDIA, AMD, Apple, Qualcomm gibi şirketler için çip üretimi yapar. Örneğin, NVIDIA’nın GPU’ları (Pascal, Volta, Ampere, Hopper, Ada Lovelace gibi) genellikle TSMC’nin tesislerinde üretilir ve bu çiplerin üretim süreci (örneğin, 16 nm, 12 nm, 4 nm) TSMC’nin teknolojisine dayanır.
 
 
