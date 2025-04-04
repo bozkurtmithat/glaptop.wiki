@@ -1,15 +1,81 @@
-# NVLink nedir?
+# NVLink, NVSwitch ve NVLink Switch
+
+## NVLink nedir?
 
 
 Bir CPU'daki onlarca çekirdeğe kıyasla tek bir GPU çipindeki binlerce hesaplama çekirdeği ile bir GPU, büyük miktarda bilimsel veriyi hızlıca işleyebilir. Bir CPU'dan yaklaşık 10 kat daha hızlıdır.
 
-GPU performansı hızla artarken, GPU'lara veri besleyen boru buna ayak uyduramadı. Günümüzde süper bilgisayarlar, GPU'ları CPU'lara bağlamak için PCI Express adı verilen bir teknolojiye güveniyor. Bu, şu anda kullandığınız masaüstü ve dizüstü bilgisayarlarda bulabileceğiniz bir teknoloji. Hızlı ama yeterince hızlı değil.
+GPU performansı hızla artarken, GPU'lara veri besleyen boru buna ayak uyduramadı. Günümüzde süper bilgisayarlar, GPU'ları CPU'lara bağlamak için PCI Express adı verilen bir teknolojiye güveniyor. Bu, şu anda kullandığınız masaüstü ve dizüstü bilgisayarlarda bulabileceğiniz bir teknoloji. Hızlı ama yeterince hızlı değil. NVLink'in piyasaya sürülmesinden önce, birden fazla Nvidia GPU'su paylaşılan bir PCIe veri yolu üzerinde yer alıyordu. PCIe veri yolu üzerinden Nvidia'nın Birleşik Sanal Adreslemesi(Unified Virtual Addressing) kullanılarak doğrudan GPU-GPU aktarımları ve erişimleri zaten mümkün olsa da, veri setlerinin boyutu büyümeye devam ettikçe veri yolu(bus) büyüyen bir sistem darboğazı haline geldi. PCIe anahtarı kullanılarak verim daha da artırılabilir.
+
+
+[![](https://en.wikichip.org/w/images/thumb/d/d4/nvidia_gpu_pcie_bus.svg/350px-nvidia_gpu_pcie_bus.svg.png)](https://en.wikichip.org/wiki/File:nvidia_gpu_pcie_bus.svg)
 
 NVLink, NVIDIA tarafından geliştirilen yüksek hızlı bir ara bağlantı (interconnect) teknolojisidir. Temel olarak, birden fazla GPU'nun veya GPU ile diğer bileşenlerin (örneğin CPU veya bellek) birbirleriyle çok daha hızlı ve verimli bir şekilde iletişim kurmasını sağlar. Yine Nvidia'nın teknolojisi olan SLI(Scalable Link Interface)'dan farklı olarak, NVLink yalnızca grafik performansını artırmakla sınırlı kalmaz; aynı zamanda yapay zeka, derin öğrenme, bilimsel simülasyonlar gibi yüksek performanslı bilgi işlem (HPC) alanlarında veri aktarımını optimize etmek için kullanılır.
 
 Dünyanın ilk yüksek hızlı GPU ara bağlantısı olan NVLink, daha hızlı bir alternatif sunuyor. NVLink, verilerin GPU'lar ve CPU'lar arasında bugünkünden 5 ila 12 kat daha hızlı hareket etmesini sağlayacak. Yollar 4 şeritten 20 şeride çıkarsa Istanbul'daki otoyol tıkanıklığına ne olacağını hayal edin.
 
+NVLink, GPU-GPU arası iletişimin PCIe şeritleri(lanes) üzerinden yapılmasının yerini almak üzere tasarlanmıştır. NVLink'in aynı zamanda PCIe'den daha yüksek bant genişliğine sahip CPU-GPU iletişimi için tasarlandığını belirtmek gerekir. NVLink'in AMD ya da Intel tarafından bir x86 sistemine uygulanması pek olası olmasa da IBM, POWER mikroişlemcilerinde NVLink'i desteklemek için Nvidia ile işbirliği yapmıştır. Desteklenen mikroişlemciler için NVLink, tüm bağlantılar için PCIe'yi tamamen ortadan kaldırabilir.
+
 NVLink, sunucu tasarımında daha fazla esneklik sağlamak için CPU'ların ve GPU'ların yeni yollarla bağlanmasını sağlar. NVLink ayrıca PCI Express'e göre çok daha enerji verimlidir.
+
+[![](https://en.wikichip.org/w/images/thumb/b/b7/nvidia_gpu_nvlink_overview.svg/550px-nvidia_gpu_nvlink_overview.svg.png)](https://en.wikichip.org/wiki/File:nvidia_gpu_nvlink_overview.svg)
+
+### NVLink 1.0
+NVLink 1.0 ilk olarak Pascal mikro mimarisine dayanan P100 GPGPU ile tanıtıldı. P100, CPU tarafından sistem belleğine erişebilmenin yanı sıra kendi HBM belleği ile birlikte geliyor. P100, toplam 160 GB/s'lik bir toplam bant genişliği için 40 GB/s'lik çift yönlü bant genişliği için 20 GB/s'ye kadar destekleyen dört NVLink'e sahiptir. En temel yapılandırmada, sistem DRAM'ine erişim için CPU'ya bağlı PCIe şeritlerine ek olarak 160 GB/s GPU-GPU bant genişliği için dört bağlantının tümü iki GPU arasında bağlanır.
+
+[![](https://en.wikichip.org/w/images/thumb/7/79/nvlink_p100.svg/400px-nvlink_p100.svg.png)](https://en.wikichip.org/wiki/File:nvlink_p100.svg)
+
+
+NVLink'i yerel olarak destekleyen ilk CPU, NVLink ara bağlantısının daha yavaş olan PCIe bağlantısının yerini alarak CPU'ya kadar uzanmasını sağlayan IBM POWER8+ olmuştur. P100 yalnızca dört NVLink'e sahip olduğundan, CPU'yu GPU'ya bağlamak için her GPU'dan tek bir bağlantı kullanılabilir. Tipik bir tam yapılandırma düğümü dört P100 GPU ve iki Power CPU'dan oluşur. Dört GPU birbirine tamamen bağlıdır ve dördüncü bağlantı CPU'ya gider
+
+[![](https://en.wikichip.org/w/images/thumb/5/5e/nvlink_p100_ibm_p8%2B.svg/400px-nvlink_p100_ibm_p8%2B.svg.png)](https://en.wikichip.org/wiki/File:nvlink_p100_ibm_p8%2B.svg)
+
+Intel tabanlı CPU'lar NVLinks'i desteklemediğinden (ve desteklemesi de pek olası olmadığından), iki ila dört P100 GPU arasında birkaç varyasyon mümkündür. Her bir konfigürasyonda, GPU'ların hepsi birbirine tamamen bağlıdır ve her iki GPU da doğrudan CPU'ya bağlı olan tek bir PCIe anahtarına bağlanmıştır. Her bağlantı, yapılandırmadan bağımsız olarak 40 GB/s çift yönlüdür ve aralarında daha fazla bağlantı kullanıldıkça herhangi iki GPU arasında daha yüksek bant genişliği sağlamak için birleştirilebilir.
+
+[![](https://en.wikichip.org/w/images/thumb/2/24/nvlink_p100_intel_cpu_configs.svg/800px-nvlink_p100_intel_cpu_configs.svg.png)](https://en.wikichip.org/wiki/File:nvlink_p100_intel_cpu_configs.svg)
+
+
+**DGX-1 Configuration**
+
+2017 yılında Nvidia, NVLink'ten tam olarak yararlanan DGX-1 sistemini tanıttı. DGX-1, çift soketli Xeon CPU'larla birlikte hibrit bir küp-örgü(hybrid cube-mesh) NVLink ağ topolojisine bağlı sekiz Tesla P100 GPU'dan oluşmaktadır. GPU'lar NVLink üzerinden iletişim kurarken iki Xeon Intel'in QPI'ı üzerinden birbirleriyle iletişim kuruyor.
+
+[![](https://en.wikichip.org/w/images/thumb/8/88/nvidia_dgx-1_nvlink-gpu-xeon_config.svg/600px-nvidia_dgx-1_nvlink-gpu-xeon_config.svg.png)](https://en.wikichip.org/wiki/File:nvidia_dgx-1_nvlink-gpu-xeon_config.svg)
+
+Hybrid cube-mesh NVlink ağı 
+[![](https://en.wikichip.org/w/images/thumb/d/d2/nvidia_dgx-1_nvlink_hybrid_cube-mesh.svg/300px-nvidia_dgx-1_nvlink_hybrid_cube-mesh.svg.png)](https://en.wikichip.org/wiki/File:nvidia_dgx-1_nvlink_hybrid_cube-mesh.svg)
+
+### NVLink 2.0
+NVLink 2.0 ilk olarak IBM'in POWER9'u ile birlikte Volta mikro mimarisine dayanan V100 GPGPU ile tanıtıldı. Nvidia, hem GPU'nun hem de CPU'nun düz bir adres alanında(flat address space) birbirlerinin belleğine (yani doğrudan yükleme ve depolama) erişmesine olanak tanıyan CPU mastering desteğini ekledi. Düz adres alanı, yeni adres çeviri hizmetleri aracılığıyla desteklenmektedir. Ayrıca, hem CPU hem de GPU için atomik işlemler için yerel destek eklenmiştir. Düz adres alanının eklenmesiyle, NVLink artık önbellek tutarlılığı desteğine sahiptir ve CPU'nun GPU belleğini verimli bir şekilde önbelleğe almasına olanak tanıyarak gecikme sürelerini ve dolayısıyla performansı önemli ölçüde artırır. NVLink 2.0, 50 GB/s çift yönlü bant genişliği için sinyalleşme hızını kablo başına 25 Gbps'ye (25 GT/s) yükseltti. V100 ayrıca toplam 300 GB/s'lik bir toplam bant genişliği için kalıp üzerindeki NVLink sayısını 6'ya çıkarmıştır. Boştayken şeritlerin devre dışı bırakılması gibi ek güç tasarrufu özelliklerinin eklendiğini belirtmek gerekir.
+
+NVLink 2.0 ikinci nesil DGX-1 ile tanıtıldı, ancak tam topoloji değişikliği DGX-2 ile gerçekleşti. Nvidia ayrıca 18 NVLink portlu bir anahtar olan DGX-2 ile NVSwitch'i de tanıttı. 2 milyar transistörlü anahtar, trafiği dokuz bağlantı noktasından diğer dokuz bağlantı noktasından herhangi birine yönlendirebilir. Bağlantı noktası başına 50 GB/s ile anahtar toplam 900 GB/s bant genişliği kapasitesine sahiptir.
+
+DGX-2 için Nvidia, sekiz GPU'nun her birini aynı ana kart üzerindeki diğer yedi GPU'ya tam olarak bağlamak için altı NVSwitch kullanıyor.
+
+[![](https://en.wikichip.org/w/images/thumb/2/2f/dgx2_nvswitch_baseboard_diagram.svg/800px-dgx2_nvswitch_baseboard_diagram.svg.png)](https://en.wikichip.org/wiki/File:dgx2_nvswitch_baseboard_diagram.svg)
+
+Daha sonra 16 GPU'nun tamamını birbirine tam olarak bağlamak için iki süpürgelik birbirine bağlanır.
+
+[![](https://en.wikichip.org/w/images/thumb/1/19/dgx2_nvswitch_baseboard_diagram_with_two_boards_connected.svg/800px-dgx2_nvswitch_baseboard_diagram_with_two_boards_connected.svg.png)](https://en.wikichip.org/wiki/File:dgx2_nvswitch_baseboard_diagram_with_two_boards_connected.svg)
+
+### NVLink 3.0
+
+2020 yılında NVLink 3.0 teknolojisi tanıtıldı. İki GPU A100 yongasını 12 NVLink bağlantısıyla birbirine bağlar ve her bağlantı dört kanaldan oluşur. Her kanal 50 Gb/s hızında çalışarak 600 GB/s'lik çift yönlü sistem bant genişliği sağlar ve bu da NVLink 2.0'ın iki katıdır. NVLink sayısındaki artışla birlikte NVSwitch üzerindeki bağlantı noktası sayısı da 36'ya yükselmiş ve her bağlantı noktası 50GB/s hızında çalışmaktadır.
+
+DGX A100 sistemi, aşağıdaki şemada gösterildiği gibi 8 GPU A100 yongası ve 4 NVSwitch'ten oluşur.
+
+![](https://resource.naddod.com/images/blog/2024-02-05/dgx-a100-009277.webp)
+
+### NVLink 4.0
+
+2022 yılında NVLink teknolojisi dördüncü nesle yükseltilerek iki GPU H100 yongasının 18 NVLink bağlantısı üzerinden birbirine bağlanmasına olanak tanınmıştır. Her bağlantı 2 kanaldan oluşur ve her kanal 100 Gb/s (PAM4) hızını destekler, böylece çift yönlü toplam bant genişliği 900 GB/s'ye çıkar. NVSwitch de üçüncü nesline yükseltildi; her NVSwitch 64 bağlantı noktasını destekliyor ve her bağlantı noktası 50GB/s hızında çalışıyor.
+
+DGX H100, aşağıdaki şemada gösterildiği gibi 8 H100 yongası ve 4 NVSwitch'ten oluşur. Her bir NVSwitch'in diğer tarafına birden fazla 800G OSFP optik modül bağlanmıştır. Soldaki ilk NVSwitch örnek olarak alındığında, GPU'ları bağlayan taraftaki tek yönlü toplam bant genişliği 4Tbps'dir (4 * 5 NVLink * 200Gbps) ve optik modülleri bağlayan taraftaki toplam bant genişliği de 4Tbps'dir (5 * 800Gbps). İki bant genişliği eşittir ve tıkanmayan bir ağ oluşturur.
+
+>! Optik modüllerdeki bant genişliğinin tek yönlü olduğunu, AI çiplerinde ise genellikle çift yönlü bant genişliğinin kullanıldığını belirtmek önemlidir.
+
+![](https://resource.naddod.com/images/blog/2024-02-05/nvlink4-dgx-h100-009283.webp)
+
+### Bağlantı Hzıları Tanlosu
 
 |Ara Bağlantı | İletim Oranı | Şerit veya NVLink Başına Etkin yük oranı | Azami Şerit Uzunluğu | Toplam NVLink Bağlantı | Toplam Bant Genişliği (PCIe x16 veya NVLink) | Tasarımı Gerçekleyen |
 | - | - |- | - | - | - | - |
@@ -44,4 +110,40 @@ NVLink, sunucu tasarımında daha fazla esneklik sağlamak için CPU'ların ve G
 >SLI'nın çalışma prensibi, iş yükünü GPU'lar arasında bölüştürmektir. Örneğin, bir kareyi işlemek için ekranın farklı bölümleri farklı GPU'lar tarafından render edilebilir (Split Frame Rendering - SFR) ya da her GPU bir sonraki kareyi işleyebilir (Alternate Frame Rendering - AFR). Bu, teoride performansı katlayabilir, ancak pratikte uygulama ve oyunların SLI desteğine bağlıdır.
 >AMD'nin benzer işi yapan teknolojisi "CrossFire"'dır.
 
+## NVSwitch nedir?
+
+NVLink teknolojisi, GPU’ların birbirleriyle yüksek hızlı iletişim kurmasını sağlayan bir ara bağlantı (interconnect) protokolüdür. Ancak, NVLink’in kendisi yalnızca GPU’lar arasında doğrudan, noktadan noktaya (point-to-point) bir bağlantı sunar. Peki tüm GPU'ların birbirleri ile NVLink ile iletişim halinde olmasını sağlamak istediğimizde ne yapacağız? Çözüm NVIDIA’nın geliştirdiği fiziksel bir çiptir (bir silikon bileşen) olan **NVSwitch**'dir. NVLink bağlantılarını birleştiren ve birden fazla GPU’nun tam bağlantılı (all-to-all) bir ağda iletişim kurmasını sağlayan bir anahtar (switch) devresidir.
+
+NVLink, GPU’lar arasında hızlı ve düşük gecikmeli bir iletişim sağlar, ancak bu iletişim genellikle tek bir sunucu (node) içindeki GPU’larla sınırlıdır. Örneğin, bir NVIDIA DGX H100 sisteminde 8 GPU varsa, NVLink bu GPU’ların birbirine bağlanmasını sağlar, ama bu bağlantılar sunucu içindeki fiziksel sınırlarla kısıtlıdır. NVLink Switch, bu bağlantıyı bir adım öteye taşıyarak birden fazla GPU’nun (hatta birden fazla sunucunun) tam bağlantılı (all-to-all) bir ağda iletişim kurmasına olanak tanır. Yani:
+
+-   **NVLink**: GPU’lar arasında doğrudan bağlantı kurar (örneğin, bir sunucuda 8 GPU’yu birbirine bağlar).
+-   **NVLink Switch**: Birden fazla NVLink bağlantısını birleştirir ve GPU’lar arasında daha büyük bir ağ oluşturur. Bu, özellikle büyük ölçekli sistemlerde (örneğin, bir SuperPOD’da yüzlerce GPU) tüm GPU’ların tam bant genişliğiyle iletişim kurmasını sağlar.
+
+NVLink Switch, bir nevi “trafik yöneticisi” gibi çalışır. GPU’lar arasında veri akışını yönlendirir ve optimize eder, böylece sistemdeki her GPU diğerine doğrudan ya da minimum gecikmeyle erişebilir. Bu, özellikle yapay zeka (AI) ve yüksek performanslı bilgi işlem (HPC) gibi devasa iş yüklerinde kritik öneme sahiptir.
+
+
+NVLink’in kendisi bir donanım değil, bir iletişim protokolü ve fiziksel bağlantı arabirimidir(Portları PCIe bağlantı noktasının zıttında yer alır.). GPU’lar üzerinde NVLink portları bulunur ve bu portlar, NVLink köprüleri (bridges) veya kablolar aracılığıyla GPU’ları birbirine bağlar. Ancak NVSwitch bu bağlamda farklı bir rol oynar:
+
+-   **Sunucu İçi NVSwitch**: Bazı NVIDIA sistemlerinde (örneğin, DGX H100), NVSwitch adı verilen bir çip, sunucu içindeki GPU’ları birbirine bağlamak için kullanılır. Bu NVSwitch, sunucunun ana kartına entegre bir donanım bileşenidir ve GPU’lar arasında tam bağlantılı bir topoloji oluşturur. Yani, bu durumda sunucuya takılı bir donanım olarak kabul edilebilir.
+-   **Örnek**: DGX H100’de her GPU, 4 NVSwitch çipine 18 NVLink bağlantısıyla bağlanır. Bu, sunucu içinde 900 GB/sn bant genişliğiyle tüm GPU’ların birbirine erişmesini sağlar.
+
+![](https://www.servethehome.com/wp-content/uploads/2022/08/HC34-NVIDIA-DGX-H100-Data-network-configuration.jpg)
+
+![image](https://github.com/user-attachments/assets/f1050a97-5918-48fb-8143-54860510289c)
+
+
+Bazen NVSwitch için  **Dahili NVLink Switch** ifadesi de kullanılır. 
+
+## NVLink Switch Nedir?
+
+NVSwitch bir çiptir. NVLink Switch ise bu çipi kullanan ana karta entegre olabileceği gibi harici bir ağ cihazı gibi de konumlandırılan NVidia ürünüdür. DGX ya da HGX gibi sistemlerde ana karta entegre olarak gelir. Anakarta entegre olan kullanım durumunda makine üzerindeki tüm GPU'lar tam band genişlikleri ile birbirleriyle iletişim kurabilir.Peki birden fazla makine olması halinde tüm GPU'ları nasıl konuştracağız. Bu noktada network cihazı olarak sunulan **External NVLink Switch** ya da kısa adıyla **NVLink Switch** çözümü devreye girer.
+
+NVIDIA, 2022’de H100 ile birlikte harici bir NVLink Switch cihazını tanıttı. Bu, 1U boyutunda bir kutu (rack-mounted) olup, 32 OSFP portuyla (her biri 8 şeritli 112G PAM4) birden fazla sunucudaki GPU’ları birbirine bağlar. Bu cihaz, NVSwitch 3 çiplerini içerir ve bir veri merkezinde GPU’lar arasında yüksek hızlı bir ağ (NVLink Network) oluşturur.
+
+Bu harici NVLink Switch, sunuculardan bağımsız bir ağ cihazı olarak işlev görür. Sunucular arasındaki GPU iletişimini koordine eder ve NVLink’in sağladığı bant genişliğini (örneğin, GPU başına 1.8 TB/sn) tüm sistem genelinde ölçeklendirir. Örneğin, NVIDIA DGX H100 SuperPOD’da 256 GPU’yu bağlamak için 18 NVLink Switch kullanılır.
+
+KAYNAKLAR
+
+- https://www.naddod.com/blog/unveiling-the-evolution-of-nvlink#:~:text=NVlink%204.0&text=Each%20link%20consists%20of%202,a%20speed%20of%2050GB%2Fs.
+- https://www.fs.com/blog/fs-an-overview-of-nvidia-nvlink-2899.html
 
