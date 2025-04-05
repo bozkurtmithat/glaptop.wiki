@@ -110,6 +110,20 @@ DGX H100, aşağıdaki şemada gösterildiği gibi 8 H100 yongası ve 4 NVSwitch
 >SLI'nın çalışma prensibi, iş yükünü GPU'lar arasında bölüştürmektir. Örneğin, bir kareyi işlemek için ekranın farklı bölümleri farklı GPU'lar tarafından render edilebilir (Split Frame Rendering - SFR) ya da her GPU bir sonraki kareyi işleyebilir (Alternate Frame Rendering - AFR). Bu, teoride performansı katlayabilir, ancak pratikte uygulama ve oyunların SLI desteğine bağlıdır.
 >AMD'nin benzer işi yapan teknolojisi "CrossFire"'dır.
 
+## NVLink Bridge
+
+İki adet NVLink destekli GPU'yu birbirine bağlayan donanımdır. 
+
+![image](https://github.com/user-attachments/assets/1b8d434f-6b4f-4bea-ad38-e988481a685d)
+
+
+![image](https://github.com/user-attachments/assets/be794b21-3f0a-41d5-9ad5-2b1327a24262)
+
+![image](https://github.com/user-attachments/assets/e0313af7-dfeb-4714-974b-2909464545cc)
+
+![image](https://github.com/user-attachments/assets/23c00992-a296-4316-b9ad-a464b3da7cfc)
+
+
 ## NVSwitch nedir?
 
 NVLink teknolojisi, GPU’ların birbirleriyle yüksek hızlı iletişim kurmasını sağlayan bir ara bağlantı (interconnect) protokolüdür. Ancak, NVLink’in kendisi yalnızca GPU’lar arasında doğrudan, noktadan noktaya (point-to-point) bir bağlantı sunar. Peki tüm GPU'ların birbirleri ile NVLink ile iletişim halinde olmasını sağlamak istediğimizde ne yapacağız? Çözüm NVIDIA’nın geliştirdiği fiziksel bir çiptir (bir silikon bileşen) olan **NVSwitch**'dir. NVLink bağlantılarını birleştiren ve birden fazla GPU’nun tam bağlantılı (all-to-all) bir ağda iletişim kurmasını sağlayan bir anahtar (switch) devresidir.
@@ -141,6 +155,14 @@ NVSwitch bir çiptir. NVLink Switch ise bu çipi kullanan ana karta entegre olab
 NVIDIA, 2022’de H100 ile birlikte harici bir NVLink Switch cihazını tanıttı. Bu, 1U boyutunda bir kutu (rack-mounted) olup, 32 OSFP portuyla (her biri 8 şeritli 112G PAM4) birden fazla sunucudaki GPU’ları birbirine bağlar. Bu cihaz, NVSwitch 3 çiplerini içerir ve bir veri merkezinde GPU’lar arasında yüksek hızlı bir ağ (NVLink Network) oluşturur.
 
 Bu harici NVLink Switch, sunuculardan bağımsız bir ağ cihazı olarak işlev görür. Sunucular arasındaki GPU iletişimini koordine eder ve NVLink’in sağladığı bant genişliğini (örneğin, GPU başına 1.8 TB/sn) tüm sistem genelinde ölçeklendirir. Örneğin, NVIDIA DGX H100 SuperPOD’da 256 GPU’yu bağlamak için 18 NVLink Switch kullanılır.
+
+![](https://developer-blogs.nvidia.com/wp-content/uploads/2024/08/NVSwitch-image-fixed-1-625x281.png)
+
+[![](https://developer-blogs.nvidia.com/wp-content/uploads/2024/08/multi-gpu-communication-nvswitch-comparison-625x611.png)](https://developer-blogs.nvidia.com/wp-content/uploads/2024/08/multi-gpu-communication-nvswitch-comparison.png)
+
+
+## Okunması gereken kaynaklar
+- https://developer.nvidia.com/blog/demystifying-ai-inference-deployments-for-trillion-parameter-large-language-models/
 
 KAYNAKLAR
 
