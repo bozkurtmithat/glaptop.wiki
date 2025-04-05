@@ -145,6 +145,9 @@ NVLink’in kendisi bir donanım değil, bir iletişim protokolü ve fiziksel ba
 
 ![image](https://github.com/user-attachments/assets/f1050a97-5918-48fb-8143-54860510289c)
 
+![](https://developer-blogs.nvidia.com/wp-content/uploads/2024/08/NVSwitch-image-fixed-1-625x281.png)
+
+[![](https://developer-blogs.nvidia.com/wp-content/uploads/2024/08/multi-gpu-communication-nvswitch-comparison-625x611.png)](https://developer-blogs.nvidia.com/wp-content/uploads/2024/08/multi-gpu-communication-nvswitch-comparison.png)
 
 Bazen NVSwitch için  **Dahili NVLink Switch** ifadesi de kullanılır. 
 
@@ -156,16 +159,129 @@ NVIDIA, 2022’de H100 ile birlikte harici bir NVLink Switch cihazını tanıtt�
 
 Bu harici NVLink Switch, sunuculardan bağımsız bir ağ cihazı olarak işlev görür. Sunucular arasındaki GPU iletişimini koordine eder ve NVLink’in sağladığı bant genişliğini (örneğin, GPU başına 1.8 TB/sn) tüm sistem genelinde ölçeklendirir. Örneğin, NVIDIA DGX H100 SuperPOD’da 256 GPU’yu bağlamak için 18 NVLink Switch kullanılır.
 
-![](https://developer-blogs.nvidia.com/wp-content/uploads/2024/08/NVSwitch-image-fixed-1-625x281.png)
-
-[![](https://developer-blogs.nvidia.com/wp-content/uploads/2024/08/multi-gpu-communication-nvswitch-comparison-625x611.png)](https://developer-blogs.nvidia.com/wp-content/uploads/2024/08/multi-gpu-communication-nvswitch-comparison.png)
-
 
 ## Okunması gereken kaynaklar
 - https://developer.nvidia.com/blog/demystifying-ai-inference-deployments-for-trillion-parameter-large-language-models/
+- https://developer.nvidia.com/blog/llm-benchmarking-fundamental-concepts/
+- 
+
+## MERAK EDILENLER 
+
+Peki PCIe form faktöre sahip 8 H100'ü bir iş istasyonuna taktığımızda bunların birbirleri ile iletişimi için NVLink teknolojisini nasıl kullanırım? Ana kartın üzerinde NVSwitch olması gerekir mi?
+
+Bir iş istasyonuna PCIe form faktöründe 8 adet H100 GPU’yu taktığınızda, bu GPU’ların NVLink teknolojisiyle birbirleriyle iletişim kurmasını sağlamak için birkaç önemli noktayı göz önünde bulundurmanız gerekir. H100 GPU’lar, NVIDIA’nın veri merkezi odaklı Hopper mimarisine dayanır ve NVLink 4.0 desteği sunar. Ancak, PCIe form faktöründeki H100’lerin NVLink kullanımı, tüketici GPU’larından (örneğin, RTX serisi) farklı bir yaklaşım gerektirir. Şimdi bu senaryoyu adım adım inceleyelim:
+
+---
+
+### 1. PCIe H100 ve NVLink Desteği
+- **H100 PCIe Özellikleri**: H100’ün PCIe versiyonu, genellikle veri merkezi veya iş istasyonu kullanımı için tasarlanmıştır ve NVLink 4.0 desteği içerir. Her H100 GPU, 4 adet NVLink 4.0 bağlantı noktasına sahiptir (her biri 141 GB/sn bant genişliği sunar, toplamda GPU başına 564 GB/sn).
+- **NVLink Portları**: PCIe H100’lerde NVLink portları fiziksel olarak kartın üst kısmında bulunur (örneğin, altın rengi konektörler). Bu portlar, GPU’ları birbirine bağlamak için NVLink köprüleri (bridges) veya kablolar gerektirir.
+
+### 2. NVLink ile Bağlantı Nasıl Sağlanır?
+PCIe form faktöründeki H100’leri NVLink ile bağlamak için şu adımları izlersiniz:
+- **NVLink Köprüleri**: NVIDIA, H100 için özel NVLink köprüleri sunar. Ancak, bu köprüler genellikle iki GPU’yu bağlamak için tasarlanmıştır (örneğin, 2-way NVLink). 8 GPU’yu bağlamak istiyorsanız, her GPU’nun diğerine doğrudan bağlanması mümkün olmayabilir, çünkü NVLink köprüleri sınırlı bir topolojiye sahiptir (genellikle çiftler halinde çalışır).
+- **Topoloji Sınırlaması**: NVLink, noktadan noktaya bir bağlantıdır. 8 GPU’yu tam bağlantılı (all-to-all) bir ağda birleştirmek için her GPU’nun diğer 7’sine doğrudan NVLink ile bağlanması gerekirse, bu pratikte mümkün değildir, çünkü her GPU’nun yalnızca 4 NVLink portu vardır. Bu durumda, bir halka (ring) veya kısmi mesh topolojisi gibi bir yapı kullanılabilir:
+  - Örnek: GPU 1 → GPU 2 → GPU 3 → ... → GPU 8 → GPU 1 (halka topolojisi).
+  - Ancak bu, tam bant genişliğiyle tüm GPU’ların birbirine erişimini sağlamaz.
+
+### 3. Anakart Üzerinde NVSwitch Gerekir mi?
+- **NVSwitch Olmadan**: Standart bir iş istasyonu anakartında NVSwitch bulunmaz. NVSwitch, NVIDIA’nın DGX gibi özel sistemlerinde veya harici NVLink Switch cihazlarında kullanılan bir çiptir. Eğer anakartınızda NVSwitch yoksa, NVLink bağlantıları yalnızca GPU’lar arasında köprülerle sınırlı kalır. Bu durumda:
+  - 8 H100’ü NVLink ile bağlamak için köprüleri manuel olarak kurarsınız (örneğin, 4 çift GPU’yu 2’şerli gruplar halinde bağlayabilirsiniz).
+  - Ancak bu, GPU’lar arasında tam bağlantılı bir ağ (all-to-all connectivity) sağlamaz; sadece köprüyle bağlı GPU’lar doğrudan iletişim kurabilir.
+- **NVSwitch ile**: NVSwitch, 8 GPU’yu tam bağlantılı bir ağda birleştirmek için idealdir. Örneğin, DGX H100 sisteminde 4 NVSwitch çipi, 8 H100 GPU’yu birbirine bağlar ve her GPU’nun diğerine 900 GB/sn bant genişliğiyle erişmesini sağlar. Ancak:
+  - Standart iş istasyonu anakartları NVSwitch içermez. NVSwitch, genellikle NVIDIA’nın özel sistemlerine (DGX, HGX) entegre edilir.
+  - PCIe tabanlı bir iş istasyonunda NVSwitch kullanmak için ya NVIDIA’nın HGX H100 gibi bir taşıyıcı kartına (baseboard) ihtiyacınız var ya da harici bir NVLink Switch cihazı kullanmanız gerekir.
+
+### 4. Pratikte NVLink’i Nasıl Kullanırsınız?
+Standart bir iş istasyonunda (örneğin, Supermicro veya ASUS gibi bir anakartla) 8 H100’ü NVLink ile bağlamak için:
+- **NVLink Köprüleri ile Sınırlı Bağlantı**:
+  - NVIDIA’nın H100 için sunduğu NVLink köprülerini satın alırsınız (örneğin, 2-way NVLink Bridge).
+  - GPU’ları çiftler halinde bağlarsınız: GPU 1-2, GPU 3-4, GPU 5-6, GPU 7-8.
+  - Bu yapı, her çifti NVLink ile bağlar (çift başına 564 GB/sn), ama çiftler arası iletişim PCIe üzerinden olur (örneğin, PCIe 5.0 x16 ile 64 GB/sn).
+  - Toplamda 8 GPU’nun tam bağlantılı bir ağda çalışması mümkün olmaz.
+- **Harici NVLink Switch ile Tam Bağlantı**:
+  - NVIDIA’nın harici NVLink Switch cihazını (örneğin, NVLink Switch System) kullanırsınız.
+  - Her H100’ün NVLink portlarını bu switch’e kablolarla bağlarsınız (OSFP konektörleri ile).
+  - NVLink Switch, 8 GPU’yu tam bağlantılı bir ağda birleştirir ve her GPU’nun diğerine NVLink bant genişliğiyle (564 GB/sn) erişmesini sağlar.
+  - Bu switch, iş istasyonunun dışında, bağımsız bir ağ cihazı olarak çalışır ve bir veri merkezi rafına monte edilir.
+
+### 5. Anakartın Rolü
+- **Standart Anakart**: Çoğu iş istasyonu anakartı (örneğin, 8 PCIe x16 yuvası olan bir model) NVSwitch içermez. Bu durumda, NVLink bağlantıları yalnızca köprülerle sınırlıdır ve anakartın PCIe switch’leri (PLX çipi gibi) GPU’lar arası iletişimi PCIe üzerinden yönlendirir.
+- **NVSwitch Gerekliliği**: Eğer 8 H100’ün tam bağlantılı bir NVLink ağıyla çalışmasını istiyorsanız, ya bir NVSwitch entegre edilmiş özel bir anakart (örneğin, HGX H100 baseboard) ya da harici bir NVLink Switch cihazı gereklidir. Standart bir anakartta bu mümkün değildir.
+
+### 6. Önerilen Çözüm
+- **Basit Çözüm**: NVLink köprüleriyle GPU’ları çiftler halinde bağlayın. Bu, maliyeti düşürür ama tam bağlantı sunmaz. İş yükünüz çiftler arasında bağımsızsa (örneğin, paralel AI eğitimi), bu yeterli olabilir.
+- **Tam Çözüm**: Harici bir NVLink Switch kullanın. Bu, 8 H100’ü tam bağlantılı bir ağda birleştirir ve maksimum NVLink performansını (GPU başına 564 GB/sn) sağlar. Ancak bu, ek bir donanım yatırımı ve veri merkezi tipi bir kurulum gerektirir.
+
+### Sonuç
+- **NVSwitch Olmadan**: NVLink köprüleriyle sınırlı bir bağlantı kurabilirsiniz, ama 8 GPU’nun tam iletişimini sağlamak için yeterli değildir.
+- **NVSwitch ile**: Anakartta NVSwitch yoksa, harici bir NVLink Switch cihazı kullanarak tam bağlantı elde edersiniz. Standart bir iş istasyonu anakartı bunu desteklemez.
+
+Eğer iş istasyonunuzun spesifik bir modeli varsa (örneğin, Supermicro X12 veya ASUS Pro WS), daha detaylı bir çözüm önerebilirim. Ek bir sorunuz varsa, sormaktan çekinmeyin!
+
+---
+
+Bazen "NVLink Switch" bazen de "NVSwitch" ibaresi görüyorum. Bunlar aynı şeyler  mi? farklı şeyler mi?
+
+"NVLink Switch" ve "NVSwitch" terimleri, NVIDIA’nın NVLink ekosisteminde sıkça kullanılan ancak farklı bağlamlarda farklı anlamlar taşıyabilen ifadelerdir. Kafa karışıklığını gidermek için bu iki terimi açıkça ayıralım:
+
+---
+
+### NVSwitch Nedir?
+- **Tanım**: NVSwitch, NVIDIA’nın geliştirdiği fiziksel bir **çip**tir (bir silikon bileşen). NVLink bağlantılarını birleştiren ve birden fazla GPU’nun tam bağlantılı (all-to-all) bir ağda iletişim kurmasını sağlayan bir anahtar (switch) devresidir.
+- **Rolü**: NVSwitch, NVLink protokolünü kullanarak GPU’lar arasında veri trafiğini yönlendirir ve koordine eder. Tek bir NVSwitch çipi, belirli sayıda NVLink portunu destekler ve GPU’lar arasında yüksek bant genişlikli bir iletişim sağlar.
+- **Konum**: Genellikle bir sunucunun içinde, ana karta entegre bir bileşen olarak bulunur. Örneğin:
+  - NVIDIA DGX H100 sisteminde 4 NVSwitch çipi, 8 H100 GPU’yu birbirine bağlar.
+  - Her NVSwitch, çoklu NVLink bağlantılarını destekler (örneğin, NVSwitch 3’te 64 NVLink 4.0 portu).
+- **Özellikler**: NVSwitch, belirli bir nesle bağlıdır (örneğin, NVSwitch 1, NVSwitch 2, NVSwitch 3) ve her nesil, daha yüksek bant genişliği ve port sayısı sunar.
+
+---
+
+### NVLink Switch Nedir?
+- **Tanım**: NVLink Switch, genellikle NVSwitch çiplerini barındıran bir **sistem veya cihaz** olarak ifade edilir. Bu, bağlama göre iki farklı şekilde kullanılabilir:
+  1. **Sunucu İçi Bağlam**: NVSwitch çiplerinin bir sunucu içindeki toplu işlevini tanımlamak için "NVLink Switch" terimi kullanılabilir. Yani, NVSwitch çiplerinin oluşturduğu ağın genel adıdır.
+  2. **Harici Cihaz Bağlam**: NVIDIA’nın bağımsız, raf tipi bir ağ cihazını ifade eder (örneğin, "NVLink Switch System"). Bu cihaz, birden fazla sunucudaki GPU’ları NVLink ağıyla birbirine bağlar.
+- **Rolü**: NVLink Switch, NVLink teknolojisinin daha büyük ölçekte uygulanmasını sağlar. Harici bir NVLink Switch, NVSwitch çiplerini içerir ve sunucular arası GPU iletişimini koordine eder.
+- **Konum**: Harici NVLink Switch, bir veri merkezinde bağımsız bir ağ cihazı olarak çalışır (örneğin, 1U boyutunda bir kutu). İçinde birden fazla NVSwitch çipi bulunur ve OSFP portları üzerinden GPU’lara bağlanır.
+
+---
+
+### Aynı Şeyler mi, Farklı Şeyler mi?
+- **Temel Fark**: 
+  - **NVSwitch**: Tek bir çip (donanım bileşeni). NVLink Switch’in temel yapı taşıdır.
+  - **NVLink Switch**: NVSwitch çiplerini içeren bir sistem veya cihaz. Daha geniş bir kavramdır.
+- **Kullanım Bağlamı**:
+  - "NVSwitch" dediğinizde, genellikle bir sunucu içindeki spesifik bir çipi kastedersiniz (örneğin, DGX H100’deki 4 NVSwitch çipi).
+  - "NVLink Switch" dediğinizde, ya bu çiplerin oluşturduğu genel sistemi ya da harici bir ağ cihazını (NVLink Switch System) kastedersiniz.
+
+#### Örnekler:
+1. **DGX H100**: Bu sistemde 4 adet NVSwitch çipi bulunur. NVIDIA, bu çiplerin toplu işlevini bazen "NVLink Switch" olarak adlandırır, çünkü 8 GPU’yu tam bağlantılı bir ağda birleştirir. Burada NVSwitch (çip) ve NVLink Switch (sistem) pratikte aynı anlama gelebilir.
+2. **NVLink Switch System**: NVIDIA’nın 2022’de tanıttığı harici cihaz, içinde 6 NVSwitch 3 çipi barındırır ve 256 H100 GPU’yu bir NVLink ağıyla bağlar. Bu durumda "NVLink Switch", bağımsız bir donanımı ifade eder.
+
+---
+
+### Kafa Karışıklığını Çözmek
+- **Aynı Şey**: Eğer bir sunucu içindeki NVLink ağından bahsediyorsanız, "NVSwitch" ve "NVLink Switch" terimleri bazen birbirinin yerine kullanılabilir. NVIDIA belgelerinde bu iki terim, bağlama bağlı olarak örtüşebilir.
+- **Farklı Şey**: Harici bir cihazdan bahsediyorsanız (örneğin, NVLink Switch System), bu NVSwitch çiplerini içeren daha büyük bir sistemdir ve NVSwitch’ten farklı bir kavramdır.
+
+#### Özet Tablo:
+| **Terim**         | **Tanım**                          | **Konum**                  | **Örnek**                  |
+|--------------------|------------------------------------|----------------------------|----------------------------|
+| **NVSwitch**      | Tek bir anahtar çipi              | Sunucu içi (entegre)       | DGX H100’de 4 NVSwitch    |
+| **NVLink Switch** | NVSwitch’leri içeren sistem/cihaz | Sunucu içi veya harici     | Harici NVLink Switch System|
+
+---
+
+### Sonuç
+- **NVSwitch**, fiziksel bir çiptir ve NVLink Switch’in temel bileşenidir.
+- **NVLink Switch**, bu çiplerin oluşturduğu bir sistem veya harici bir cihaz olabilir.
 
 KAYNAKLAR
 
 - https://www.naddod.com/blog/unveiling-the-evolution-of-nvlink#:~:text=NVlink%204.0&text=Each%20link%20consists%20of%202,a%20speed%20of%2050GB%2Fs.
 - https://www.fs.com/blog/fs-an-overview-of-nvidia-nvlink-2899.html
+- https://developer.nvidia.com/blog/how-nvlink-will-enable-faster-easier-multi-gpu-computing/
+- https://images.nvidia.com/content/pdf/nvswitch-technical-overview.pdf
+- https://docs.nvidia.com/dgx/dgxh100-user-guide/dgxh100-user-guide.pdf
+
 
