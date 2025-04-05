@@ -1,4 +1,4 @@
-# NVLink, NVSwitch ve NVLink Switch
+# NVLink, NVLink Bridge, NVSwitch ve NVLink Switch
 
 ## NVLink nedir?
 
