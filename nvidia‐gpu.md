@@ -40,9 +40,15 @@ NVIDIA GPU'larındaki çekirdek türleri ve kullanım amaçları şunlardır:
 -   CUDA çekirdekleride, Tensor çekirdekleri kadar önemli olmasada, yapay zeka işlemleri için önemlidir.
 -   RT çekirdekleri, yapay zeka destekli görsel uygulamalar için önemlidir, ancak genel yapay zeka iş yükleri için Tensor çekirdekleri kadar kritik değildir.
 
+
+ 
 ## NVIDIA GPU MIMARILERI
 
-NVIDIA, grafik işlem birimleri (GPU) için yıllar içinde birçok mimari geliştirmiştir. Her mimari, belirli bir teknolojik sıçramayı temsil eder ve genellikle hem tüketici (GeForce) hem de profesyonel/veri merkezi (Quadro, Tesla, Data Center GPU’lar) pazarları için çeşitli GPU modelleri içerir. Aşağıda, NVIDIA’nın önemli mimarilerini ve bu mimarilere dayalı başlıca GPU modellerini kronolojik sırayla
+NVIDIA, grafik işlem birimleri (GPU) için yıllar içinde birçok mimari geliştirmiştir. Her mimari, belirli bir teknolojik sıçramayı temsil eder ve genellikle hem tüketici (GeForce) hem de profesyonel/veri merkezi (Quadro, Tesla, Data Center GPU’lar) pazarları için çeşitli GPU modelleri içerir.
+
+Son kullanıcı grubu **Geforce** altında iki ürün ailesi olarka sunuluyor. Bunlar **RTX** ve **GTX**'tir. GTX eski tekonoljiler. Ray Tracing, DLSS özelliğine sahip değildir Ayrıca Tensor core'lara sahip olmaması YZ işleri için GTX'ler kullanılmamalıdır. Zaten 2024'te GTX üretimi durdu.
+
+Aşağıda, NVIDIA’nın önemli mimarilerini ve bu mimarilere dayalı başlıca GPU modellerini kronolojik sırayla
 
 ### 1\. Pascal Mimari (2016)
 
@@ -181,7 +187,7 @@ _Not_: Hopper, tamamen veri merkezi odaklıdır; tüketici GPU’su (GeForce) ç
     -   RTX 4060 (AD107)
     -   RTX 4050 (AD107, yalnızca dizüstü bilgisayarlarda)
 
-_Not_: Ada Lovelace, tüketici pazarına odaklanmıştır; NVLink desteği yoktur.
+_Not_: Ada Lovelace, tüketici pazarına odaklanmıştır; NVLink desteği yoktur. Harici bir NVLink Switch'iniz olsa da RTX 4090'lardan NVLink ile kümeleme yapamazsınız.
 
 * * *
 
@@ -213,3 +219,77 @@ _Not_: Blackwell da veri merkezi odaklıdır; tüketici modelleri henüz açıkl
 
 Her mimari, NVIDIA’nın o dönemdeki teknolojik hedeflerini yansıtır. Örneğin, Pascal enerji verimliliğine odaklanırken, Volta Tensor çekirdekleriyle AI’yı başlattı, Hopper ve Blackwell ise büyük dil modelleri gibi devasa iş yüklerini hedefliyor.
 
+
+## MERAK EDILENLER
+
+Birden fazla makinedeki 4090'ları bir GPU kümesi gibi göstermenin bir yolu var mı?
+
+Evet, birden fazla makinedeki Nvidia RTX 4090 GPU’larını bir GPU kümesi gibi bir araya getirip kullanmanın yolları var, ancak bu süreç RTX 4090’ların NVLink desteğinin olmaması nedeniyle bazı sınırlamalar ve ek yazılımsal çözümler gerektiriyor. RTX 4090, NVLink gibi donanımsal bir bağlantı teknolojisini desteklemediği için, makineler arası hızlı ve düşük gecikmeli bir iletişim sağlamak için alternatif yöntemlere ihtiyacınız olacak. İşte bu konuda adım adım bir yaklaşım:
+
+---
+
+### 1. **Ağ Bağlantısı ve Interconnect Seçimi**
+Birden fazla makinedeki RTX 4090’ları bir küme olarak kullanmak için makineleri yüksek hızlı bir ağ ile bağlamanız gerekir. Bunun için:
+- **InfiniBand**: Nvidia’nın profesyonel GPU’ları (örneğin H100) için sıkça kullanılan bu teknoloji, düşük gecikme ve yüksek bant genişliği sunar. RTX 4090’lar InfiniBand’i doğrudan desteklemez, ancak makinelerdeki ağ kartları üzerinden bu bağlantıyı sağlayabilirsiniz. 200 Gbps veya 400 Gbps InfiniBand adaptörleri idealdir.
+- **RDMA over Converged Ethernet (RoCE)**: InfiniBand’e alternatif olarak, Ethernet tabanlı yüksek hızlı bir ağ (örneğin 100 Gbps veya 400 Gbps) kullanabilirsiniz. RDMA (Remote Direct Memory Access), GPU’lar arası veri transferini hızlandırır.
+- **PCIe Köprüsü (Teorik)**: Bazı özel PCIe genişletme çözümleriyle makineler arası bağlantı kurulabilir, ancak bu RTX 4090 için pratik değil ve genellikle pahalıdır.
+
+**Not**: RTX 4090’larda NVLink olmadığı için veri transferi tamamen ağ üzerinden gerçekleşir. Bu, NVLink’in sunduğu düşük gecikme ve yüksek bant genişliğinden mahrum kalacağınız anlamına gelir, bu yüzden ağ altyapınızın çok iyi optimize edilmesi gerekir.
+
+---
+
+### 2. **Yazılım Çözümleri**
+Donanım bağlantısı sağlandıktan sonra, GPU’ları bir küme gibi çalıştırabilmek için yazılımsal bir çerçeve kullanmanız gerekiyor:
+- **NVIDIA NCCL (Collective Communications Library)**: Nvidia’nın toplu iletişim kütüphanesi, çoklu GPU ve çoklu makine senaryolarında veri alışverişini koordine eder. NCCL, RTX 4090’ları destekler ve ağ üzerinden dağıtık işlemleri optimize eder.
+- **MPI (Message Passing Interface)**: Dağıtık sistemlerde kullanılan standart bir protokoldür. NCCL ile birlikte kullanıldığında, makinelerdeki GPU’lar arasında iş bölümü yapılabilir. OpenMPI veya MPICH gibi bir MPI uygulaması kurmanız gerekir.
+- **Deep Learning Framework’leri**: PyTorch veya TensorFlow gibi çerçeveler, çoklu GPU ve çoklu makine desteğine sahiptir. Örneğin:
+  - **PyTorch DistributedDataParallel (DDP)**: Birden fazla makinedeki GPU’ları paralel hale getirir.
+  - **TensorFlow Horovod**: Uber tarafından geliştirilen bu araç, dağıtık derin öğrenme için MPI tabanlı bir çözüm sunar ve RTX 4090’larla uyumludur.
+- **Kubernetes veya Slurm**: Daha büyük bir küme yönetimi için bu tür iş zamanlayıcılar kullanılabilir. Slurm, akademik ve HPC (High Performance Computing) ortamlarında yaygındır ve GPU işlerini koordine edebilir.
+
+---
+
+### 3. **Paralel İşleme Stratejileri**
+RTX 4090’ları bir küme gibi kullanırken, iş yükünü nasıl böleceğinize karar vermelisiniz:
+- **Veri Paralelliği (Data Parallelism)**: Modelin bir kopyası her GPU’da çalışır ve veri parçalara bölünerek işlenir. Her makine kendi verisini işler ve sonuçlar ağ üzerinden birleştirilir.
+- **Model Paralelliği (Model Parallelism)**: Büyük bir model, GPU’lar arasında bölünür (örneğin, bir katman bir GPU’da, diğer katman başka bir GPU’da). Bu, ağ gecikmesi nedeniyle RTX 4090’lar için daha az verimli olabilir.
+- **Pipeline Paralelliği**: Modelin farklı aşamaları farklı GPU’lara atanır. Bu da ağ performansına bağlıdır.
+
+**Uyarı**: RTX 4090’larda NVLink olmadığı için model paralelliği veya pipeline paralelliği gibi yöntemler, ağ gecikmesi yüzünden performans kaybına yol açabilir. Veri paralelliği genellikle daha iyi sonuç verir.
+
+---
+
+### 4. **Pratik Adımlar**
+Bir küme oluşturmak için şu adımları izleyebilirsiniz:
+1. **Donanım Kurulumu**:
+   - Her makineye bir veya daha fazla RTX 4090 takın.
+   - Makineleri yüksek hızlı bir ağ switch’i ile bağlayın (örneğin, Mellanox veya Nvidia Quantum switch’leri).
+   - Ağ kartlarını (örneğin, Nvidia ConnectX-6 veya ConnectX-7) her makineye kurun.
+
+2. **Yazılım Kurulumu**:
+   - İşletim sistemi olarak Linux (Ubuntu önerilir) kullanın.
+   - Nvidia sürücülerini ve CUDA Toolkit’i (örneğin, CUDA 12.x) kurun.
+   - NCCL ve MPI kütüphanelerini yükleyin.
+   - PyTorch veya TensorFlow’u dağıtık modda çalışacak şekilde yapılandırın.
+
+3. **Test ve Optimizasyon**:
+   - Küçük bir test modeli ile makineler arası iletişimi ve performansı kontrol edin (örneğin, `nvidia-smi` ve NCCL test araçları).
+   - Ağ bant genişliği ve gecikme sorunlarını optimize edin.
+
+---
+
+### 5. **Sınırlamalar ve Dikkat Edilmesi Gerekenler**
+- **NVLink Eksikliği**: RTX 4090’lar NVLink desteklemediğinden, GPU’lar arası iletişim PCIe veya ağ üzerinden olur. Bu, profesyonel GPU’lara (H100 gibi) kıyasla daha yavaş bir veri transferi anlamına gelir.
+- **Maliyet**: Yüksek hızlı ağ ekipmanları (InfiniBand veya RoCE switch’leri) pahalı olabilir.
+- **Yazılım Karmaşıklığı**: Dağıtık sistemlerin yönetimi ve hata ayıklama, tek bir makineden daha zordur.
+- **Enerji ve Soğutma**: Birden fazla RTX 4090, ciddi güç tüketimi (her biri 450W) ve ısı üretimi demektir. İyi bir soğutma sistemi şart.
+
+---
+
+### 6. **Alternatif: Profesyonel GPU’lar**
+Eğer bu küme büyük ölçekli bir proje içinse (örneğin, 100 GPU gibi), RTX 4090 yerine Nvidia’nın H100 veya A100 gibi veri merkezi GPU’larını değerlendirebilirsiniz. Bunlar NVLink ve NVSwitch gibi teknolojilerle daha iyi ölçeklenir, ancak birim başına maliyetleri çok daha yüksektir (RTX 4090 ~$1600 iken, H100 ~$40,000).
+
+---
+
+### Sonuç
+Evet, RTX 4090’ları bir GPU kümesi gibi kullanmak mümkün, ama NVLink’in yokluğu nedeniyle ağ altyapısına ve yazılıma daha fazla yatırım yapmanız gerekiyor. Küçük ölçekli bir küme (örneğin, 2-8 makine) için InfiniBand veya RoCE ile veri paralelliği kullanarak iyi sonuçlar alabilirsiniz. Daha büyük ölçekli bir sistem planlıyorsanız, ağ optimizasyonu ve yazılım yapılandırması kritik hale gelir. Eğer spesifik bir kullanım senaryosu (örneğin, derin öğrenme, bilimsel hesaplama) verirseniz, daha detaylı bir çözüm önerebilirim!
