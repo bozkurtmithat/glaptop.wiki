@@ -128,7 +128,7 @@ Nvidia DGX ailesi, yapay zeka (AI) ve derin öğrenme (deep learning) gibi yüks
 
 DGX ailesi, Nvidia’nın AI odaklı vizyonunun bir yansımasıdır ve her ölçekte kullanıcıya hitap eden geniş bir yelpaze sunar.
 
-## HGX Nedir?
+## HGX Sunucular
 
 ### HGX Nedir?
 HGX, Nvidia tarafından geliştirilen bir platformdur ve **"Hyperscale Graphics eXtension"** (Hiper Ölçekli Grafik Uzantısı) anlamına gelir. Bu platform, özellikle yapay zeka (AI), yüksek performanslı hesaplama (HPC) ve büyük veri analitiği gibi yoğun iş yükleri için tasarlanmıştır. HGX, Nvidia GPU’larının (örneğin, H100, B200 gibi) gücünü, NVLink ve NVSwitch gibi yüksek hızlı bağlantı teknolojileriyle birleştirerek, birden fazla GPU’nun hızlı ve verimli bir şekilde iletişim kurmasını sağlar. Bu, özellikle veri merkezlerinde ölçeklenebilir ve yüksek performanslı sistemler oluşturmak için kullanılır.
