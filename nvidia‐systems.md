@@ -205,3 +205,7 @@ Nvidia, HGX platformunu doğrudan son kullanıcılara satmaz; bunun yerine, iş 
 
 ![image](https://github.com/user-attachments/assets/10bdb246-ee65-4724-be95-7708f32981a3)
 
+
+## RTX 6000 ADA vs RTX 4090
+
+![image](https://github.com/user-attachments/assets/c97112f1-0920-45f1-aef5-bfe1b3706aa9)
