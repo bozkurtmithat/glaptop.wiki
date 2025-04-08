@@ -152,6 +152,28 @@ _Not_: Volta, daha çok profesyonel ve veri merkezi pazarına odaklandı; tüket
     -   Quadro A5000 (GA102)
     -   Quadro A4000 (GA104)
 
+
+Aşağıda, NVIDIA Ampere mimarisine dayalı GPU modellerinin teknik özelliklerini (bellek, Tensor çekirdekleri, CUDA çekirdekleri, RT çekirdekleri, NVLink desteği ve HBM) karşılaştıran bir tablo yer alıyor:
+
+| **Model**      | **Bellek**                     | **Tensor Çekirdekleri** | **CUDA Çekirdekleri** | **RT Çekirdekleri** | **NVLink Desteği**         | **HBM** |
+|----------------|--------------------------------|-------------------------|-----------------------|---------------------|---------------------------|---------|
+| **A100**       | 40 GB / 80 GB HBM2e <br> (1.555-2.039 GB/sn) | 432 (3. nesil)         | 6.912 (FP32)          | Yok                 | 3. nesil (600 GB/sn)      | Evet    |
+| **RTX 3090**   | 24 GB GDDR6X <br> (936 GB/sn)  | 328 (3. nesil)         | 10.496 (FP32)         | 82 (2. nesil)       | 3. nesil (112 GB/sn, SLI) | Hayır   |
+| **RTX 3080**   | 10 GB GDDR6X <br> (760 GB/sn)  | 272 (3. nesil)         | 8.704 (FP32)          | 68 (2. nesil)       | Yok                       | Hayır   |
+| **RTX 3070**   | 8 GB GDDR6 <br> (448 GB/sn)    | 184 (3. nesil)         | 5.888 (FP32)          | 46 (2. nesil)       | Yok                       | Hayır   |
+| **RTX A6000**  | 48 GB GDDR6 (ECC) <br> (768 GB/sn) | 336 (3. nesil)     | 10.752 (FP32)         | 84 (2. nesil)       | 3. nesil (112 GB/sn)      | Hayır   |
+| **A40**        | 48 GB GDDR6 (ECC) <br> (696 GB/sn) | 336 (3. nesil)     | 10.752 (FP32)         | 84 (2. nesil)       | 3. nesil (112 GB/sn)      | Hayır   |
+
+---
+
+### Tablo Açıklamaları
+- **Bellek**: Bellek miktarı ve türü ile bant genişliği belirtilmiştir. HBM2e yalnızca A100’de kullanılır.
+- **Tensor Çekirdekleri**: 3. nesil Tensor Çekirdekleri tüm modellerde bulunur; sayı modele göre değişir.
+- **CUDA Çekirdekleri**: FP32 performansını gösteren çekirdek sayısıdır.
+- **RT Çekirdekleri**: Ray tracing desteği olan modellerde 2. nesil RT çekirdekleri bulunur; A100’de yoktur.
+- **NVLink Desteği**: 3. nesil NVLink’in bant genişliği ve kullanım amacı (örn. SLI) belirtilmiştir.
+- **HBM**: Yüksek Bant Genişlikli Bellek kullanımı yalnızca A100 için geçerlidir.
+
 * * *
 
 ### 5\. Hopper Mimari (2022)
