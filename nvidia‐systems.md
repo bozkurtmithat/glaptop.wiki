@@ -198,3 +198,10 @@ Nvidia, HGX platformunu doğrudan son kullanıcılara satmaz; bunun yerine, iş 
 - **Farklılıklar**: Her üretici, HGX platformunu kendi tasarım felsefesine göre özelleştirir. Örneğin, Supermicro sıvı soğutma ve rack ölçeğinde çözümlere odaklanırken, Gigabyte ARM tabanlı sistemlerle enerji verimliliğini öne çıkarır.
 - **Ortak Nokta**: Tüm HGX sistemleri, Nvidia’nın GPU’larını (A100, H100, B200 gibi) ve NVLink/NVSwitch teknolojilerini temel alır.
 - **Kullanım Alanları**: Generatif AI, büyük dil modelleri (LLM), bilimsel simülasyonlar, veri analitiği ve HPC.
+
+## İş İstasyonu Çözümleri 
+
+### HP Z serisi
+
+![image](https://github.com/user-attachments/assets/10bdb246-ee65-4724-be95-7708f32981a3)
+
