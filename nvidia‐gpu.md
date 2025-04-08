@@ -166,6 +166,7 @@ _Not_: Volta, daha çok profesyonel ve veri merkezi pazarına odaklandı; tüket
 -   **Profesyonel/Veri Merkezi**:
     -   H100 (GH100) - 141 GB/sn NVLink 4.0, 141 GB HBM3, rekor AI performansı.
     -   H200 (GH200) - H100’ün geliştirilmiş versiyonu, daha fazla bellek ve performans.
+    -   GH200 Grace Hooper Superchip - H100 veya H200 GU ile ARM tabanlı Grace CPU tek entegrede yüksek BW ile bağlar.
 
 _Not_: Hopper, tamamen veri merkezi odaklıdır; tüketici GPU’su (GeForce) çıkarılmadı.
 
