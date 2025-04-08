@@ -48,6 +48,8 @@ NVIDIA, grafik işlem birimleri (GPU) için yıllar içinde birçok mimari geli�
 
 Son kullanıcı grubu **Geforce** altında iki ürün ailesi olarka sunuluyor. Bunlar **RTX** ve **GTX**'tir. GTX eski tekonoljiler. Ray Tracing, DLSS özelliğine sahip değildir Ayrıca Tensor core'lara sahip olmaması YZ işleri için GTX'ler kullanılmamalıdır. Zaten 2024'te GTX üretimi durdu.
 
+**NVIDIA Quadro**, öncelikli olarak profesyonel iş istasyonları (workstations) için tasarlanmış bir ekran kartı serisiydi. NVIDIA, birkaç yıl önce profesyonel ekran kartı serisini yeniden markalaştırdı. "Quadro" markası artık aktif olarak kullanılmıyor. Bunun yerine, profesyonel iş istasyonu ekran kartları artık "NVIDIA RTX" (örneğin, NVIDIA RTX A6000, NVIDIA RTX 4000 SFF Ada Generation) veya daha önceki modeller için "NVIDIA T" serisi (örneğin, NVIDIA T1000) gibi isimler altında sunuluyor. Yani, günümüzde yeni bir profesyonel NVIDIA ekran kartı arıyorsanız, "Quadro" yerine "NVIDIA RTX" (Ada Generation, Ampere vb. mimariye sahip) veya giriş seviyesi için "NVIDIA T" serisi kartlara bakmanız gerekecektir. Ancak "Quadro"nun temsil ettiği profesyonel odak, sertifikalı sürücüler ve güvenilirlik felsefesi bu yeni serilerde devam etmektedir.
+
 Aşağıda, NVIDIA’nın önemli mimarilerini ve bu mimarilere dayalı başlıca GPU modellerini kronolojik sırayla
 
 ### 1\. Pascal Mimari (2016)
