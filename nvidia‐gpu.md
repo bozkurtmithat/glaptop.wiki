@@ -293,6 +293,20 @@ Ada Lovelace tabanlı kartlar HBM (High Bandwidth Memory) **kullanmazlar**. Bunu
 
 _Not_: Blackwell da veri merkezi odaklıdır; tüketici modelleri henüz açıklanmadı.
 
+
+GPU Modeli | Bellek Miktarı | CUDA Çekirdekleri | Tensor Çekirdekleri | RT Çekirdekleri | NVLink Desteği | Nesil | TDP (Watt)
+-- | -- | -- | -- | -- | -- | -- | --
+GB200 NVL72 | 192 GB HBM3E | 20,480+ (tahmin) | 5. nesil | Bilinmiyor | NVLink-C (8. nesil) | Blackwell (GB200) | 1000W (modül başına)
+GB200 | 128 GB HBM3E | 20,480+ (tahmin) | 5. nesil | Bilinmiyor | NVLink-C (8. nesil) | Blackwell (GB200) | 700-800W (tahmin)
+B200 | 96-128 GB HBM3E | Tam açıklanmadı | 5. nesil | Bilinmiyor | NVLink-C (8. nesil) | Blackwell (GB200) | 500-700W (tahmin)
+B100 | 72-96 GB HBM3E | Tam açıklanmadı | 5. nesil | Bilinmiyor | NVLink-C (8. nesil) | Blackwell | 350-500W (tahmin)
+
+Blackwell mimarisi hakkında notlar:
+
+- Blackwell, NVIDIA'nın 2024 yılında tanıttığı en yeni veri merkezi GPU mimarisidir
+- İlk olarak GB200 veri merkezi "Superchip" modülleri olarak duyurulmuştur
+
+
 * * *
 
 ### Genel Özet
