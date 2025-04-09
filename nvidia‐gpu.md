@@ -209,6 +209,32 @@ A100 ve A30 gibi veri merkezi modelleri özellikle yapay zeka ve yüksek perform
 
 _Not_: Hopper, tamamen veri merkezi odaklıdır; tüketici GPU’su (GeForce) çıkarılmadı.
 
+NVIDIA'nın Hopper mimarisindeki profesyonel GPU'ların karşılaştırmalı tablosu:
+
+| GPU Modeli | Bellek Miktarı | CUDA Çekirdekleri | Tensor Çekirdekleri | RT Çekirdekleri | NVLink Desteği | Nesil | TDP (Watt) |
+|------------|----------------|-------------------|---------------------|-----------------|----------------|-------|------------|
+| H100 SXM5 | 80 GB HBM3 | 16,896 | 528 (4. nesil) | Yok | Var (4. nesil, 9 adet) | Hopper (GH100) | 700W |
+| H100 PCIe | 80 GB HBM3 | 14,592 | 456 (4. nesil) | Yok | Var (4. nesil, 1 adet) | Hopper (GH100) | 350W |
+| H100 NVL | 94 GB HBM3 | 16,896 | 528 (4. nesil) | Yok | Var (4. nesil, 18 adet) | Hopper (GH100) | 700W (modül başına) |
+| H800 (Çin pazarı) | 80 GB HBM3 | 14,592 | 456 (4. nesil) | Yok | Var (kısıtlı) | Hopper (GH100) | 350W |
+| H200 SXM5 | 141 GB HBM3e | 16,896 | 528 (4. nesil) | Yok | Var (4. nesil, 9 adet) | Hopper (GH200) | 700W |
+| H200 PCIe | 141 GB HBM3e | 14,592 | 456 (4. nesil) | Yok | Var (4. nesil, 1 adet) | Hopper (GH200) | 350W |
+| GH200 Grace Hopper | 141 GB HBM3e | 16,896 | 528 (4. nesil) | Yok | Var (4. nesil) | Hopper (GH200) | 1000W (sistem) |
+
+Hopper mimarisi hakkında notlar:
+
+- Hopper mimarisi, yapay zeka ve yüksek performanslı hesaplama için tasarlanmıştır
+- RT (Ray Tracing) çekirdekleri içermez çünkü grafik işlemleri yerine hesaplama odaklıdır
+- 4. nesil Tensor çekirdekleri ile önceki Ampere mimarisine göre önemli ölçüde geliştirilmiş AI hızlandırma
+- H100 modelleri NVIDIA'nın ilk Hopper GPU'ları, H200 ise daha yüksek bellek bant genişliği ve kapasitesi sunan yükseltilmiş versiyonudur
+- Grace Hopper Superchip, Arm tabanlı Grace CPU ve Hopper GPU'nun tek modülde birleştirilmiş halidir
+- PCIe versiyonları daha düşük güç tüketimi ve biraz daha az çekirdek sayısı sunar
+- H100 NVL (NVLink), çok GPU sistemleri için optimize edilmiş özel bir konfigürasyondur
+- HBM3 ve HBM3e bellek, yüksek bant genişliği ve düşük gecikme sunar
+
+Bu GPU'lar ağırlıklı olarak veri merkezleri, bulut sağlayıcıları ve yapay zeka araştırmaları için tasarlanmıştır.
+
+
 * * *
 
 ### 6\. Ada Lovelace Mimari (2022)
