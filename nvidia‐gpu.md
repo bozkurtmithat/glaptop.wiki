@@ -458,3 +458,86 @@ ML, derin öğrenme, LLM fine-tuning ve RAG denemeleri için en az 32 GB VRAM ve
 - **Soğutma**: İş istasyonu kullanımı için aktif soğutmalı RTX serisi modeller daha uygundur
 
 Eğer minimum 32 GB VRAM gereksinimini karşılayacaksa ve daha uygun fiyatlı bir çözüm arıyorsanız, NVLink olmadan da NVIDIA RTX A5000 (24 GB) veya RTX A4500 (20 GB) modellerini çift GPU konfigürasyonunda "normal" multi-GPU modunda kullanabilirsiniz, ancak bellek havuzu birleşimi olmaz.
+
+### YZ Geliştirici Bilgisayarı için Ne seçmeliyim?
+
+
+#### Karşılaştırma Tablosu  
+Aşağıdaki tablo, GPU'ların özelliklerini özetler:
+
+| **Özellik**          | **RTX 6000 Ada Generation** | **RTX A6000** | **NVIDIA A40** | **RTX 5090** |
+|----------------------|-----------------------------|---------------|----------------|--------------|
+| **HBM Desteği**      | Hayır                       | Hayır         | Hayır          | Hayır        |
+| **Bellek**           | 48GB GDDR6 ECC              | 48GB GDDR6    | 48GB GDDR6     | 32GB GDDR7   |
+| **Tensor Çekirdekleri** | 568 (4. nesil)            | 336 (3. nesil)| 336 (3. nesil) | 680 (5. nesil)|
+| **CUDA Çekirdekleri** | 18,176                      | 10,752        | 10,752         | 21,760       |
+| **RT Çekirdekleri**  | 142 (3. nesil)              | 84 (2. nesil) | 84 (2. nesil)  | 170 (4. nesil)|
+| **NVLink Desteği**   | Hayır                       | Evet          | Evet           | Hayır        |
+| **Nesil**            | Ada Lovelace                | Ampere        | Ampere         | Blackwell    |
+| **Güç Tüketimi**     | 300W                        | 300W          | 300W           | 575W         |
+
+
+- Hiçbir GPU HBM desteklemez; hepsi GDDR bellek kullanır.  
+- RTX 6000, RTX A6000 ve NVIDIA A40 48GB GDDR6 belleğe sahipken, RTX 5090 32GB GDDR7 ile daha az belleğe sahiptir, ancak daha yüksek bant genişliği sunar.  
+- RTX 5090, en yüksek CUDA (21,760), Tensor (680, 5. nesil) ve RT çekirdek (170, 4. nesil) sayısına sahiptir; diğerleri daha düşük sayılar sunar.  
+- NVLink yalnızca RTX A6000 ve NVIDIA A40'da desteklenir; RTX 6000 ve RTX 5090 desteklemez.  
+- RTX 5090 575W ile en yüksek güç tüketimine sahip; diğerleri 300W ile daha verimlidir.  
+- RTX 5090 Blackwell mimarisine dayanırken, RTX 6000 Ada Lovelace, RTX A6000 ve A40 Ampere mimarisini kullanır.  
+- Beklenmedik detay: RTX 5090'nun daha az belleğe rağmen GDDR7 sayesinde yüksek bant genişliği, oyun ve yapay zeka için avantaj sağlayabilir.
+
+
+#### Kullanım Önerileri  
+- Profesyonel iş akışları için RTX A6000 ve NVIDIA A40, NVLink ve yüksek bellek kapasitesiyle ideal.  
+- Oyun ve yapay zeka uygulamaları için RTX 5090, yüksek çekirdek sayılarıyla öne çıkar, ancak yüksek güç tüketimi dikkate alınmalı.  
+- Enerji verimliliği arayanlar için RTX 6000, A6000 ve A40 daha uygun.
+
+---
+
+### Rapor
+
+Bu rapor, NVIDIA RTX 6000 Ada Generation, RTX A6000, NVIDIA A40 ve RTX 5090 GPU'larının HBM, bellek, Tensor çekirdekleri, CUDA çekirdekleri, RT çekirdekleri, NVLink desteği, nesil ve güç tüketimi açısından detaylı bir karşılaştırmasını sunmaktadır. Araştırma, NVIDIA'nın resmi web siteleri, teknik spesifikasyon veritabanları (örneğin, TechPowerUp) ve bağımsız teknoloji inceleme sitelerinden (örneğin, PCGamesN, Tom's Hardware) elde edilen verilere dayanmaktadır. 2025 yılı itibarıyla, RTX 5090'nin Blackwell mimarisiyle en yeni nesil olduğu, diğerlerinin ise daha önceki mimarilere dayandığı görülmüştür.
+
+#### Genel Bakış ve Araştırma Yöntemi  
+Araştırma, her bir GPU'nun teknik özelliklerini doğrulamak için NVIDIA'nın resmi sayfaları ve bağımsız kaynaklardan yararlanarak yapılmıştır. Bu karşılaştırma, profesyonel iş akışları (RTX 6000, A6000, A40) ve oyun/yaratıcı uygulamalar (RTX 5090) için farklı kullanım senaryolarını göz önünde bulundurarak hazırlanmıştır.
+
+#### Detaylı Spesifikasyonlar ve Karşılaştırma  
+Aşağıdaki tabloda, her bir GPU'nun belirtilen özellikleri listelenmiştir:
+
+| **Özellik**          | **RTX 6000 Ada Generation** | **RTX A6000** | **NVIDIA A40** | **RTX 5090** |
+|----------------------|-----------------------------|---------------|----------------|--------------|
+| **HBM Desteği**      | Hayır                       | Hayır         | Hayır          | Hayır        |
+| **Bellek**           | 48GB GDDR6 ECC              | 48GB GDDR6    | 48GB GDDR6     | 32GB GDDR7   |
+| **Tensor Çekirdekleri** | 568 (4. nesil)            | 336 (3. nesil)| 336 (3. nesil) | 680 (5. nesil)|
+| **CUDA Çekirdekleri** | 18,176                      | 10,752        | 10,752         | 21,760       |
+| **RT Çekirdekleri**  | 142 (3. nesil)              | 84 (2. nesil) | 84 (2. nesil)  | 170 (4. nesil)|
+| **NVLink Desteği**   | Hayır                       | Evet          | Evet           | Hayır        |
+| **Nesil**            | Ada Lovelace                | Ampere        | Ampere         | Blackwell    |
+| **Güç Tüketimi**     | 300W                        | 300W          | 300W           | 575W         |
+
+##### HBM ve Bellek Analizi  
+Hiçbir GPU HBM (Yüksek Bant Genişlikli Bellek) desteklemez; hepsi GDDR6 veya GDDR7 gibi standart grafik belleklerini kullanır. RTX 6000 Ada Generation, RTX A6000 ve NVIDIA A40, 48GB GDDR6 belleğe sahiptir ve ECC (Hata Düzeltme Kodu) desteğiyle profesyonel iş akışları için güvenilirlik sunar. RTX 5090 ise 32GB GDDR7 ile daha az belleğe sahiptir, ancak GDDR7'nin daha yüksek bant genişliği (örneğin, 1,792 GB/s) sayesinde oyun ve yapay zeka uygulamalarında performans avantajı sağlayabilir ([NVIDIA RTX 5090 Specifications](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/)).
+
+##### Çekirdek Sayıları  
+- **Tensor Çekirdekleri**: Tensor çekirdekleri, yapay zeka ve derin öğrenme iş yükleri için kritik öneme sahiptir. RTX 5090, 680 beşinci nesil Tensor çekirdeğiyle liderdir, ardından RTX 6000 Ada Generation 568 dördüncü nesil çekirdekle gelir. RTX A6000 ve NVIDIA A40, her ikisi de 336 üçüncü nesil Tensor çekirdeğine sahiptir ([TechPowerUp RTX A6000 Specs](https://www.techpowerup.com/gpu-specs/rtx-a6000.c3686)).
+- **CUDA Çekirdekleri**: CUDA çekirdekleri, genel grafik ve hesaplama performansı için temel oluşturur. RTX 5090, 21,760 CUDA çekirdeğiyle en yüksek sayıya sahiptir, ardından RTX 6000 Ada Generation 18,176 ile gelir. RTX A6000 ve NVIDIA A40, her ikisi de 10,752 CUDA çekirdeğine sahiptir ([NVIDIA RTX 6000 Ada Generation](https://www.nvidia.com/en-us/design-visualization/rtx-6000/)).
+- **RT Çekirdekleri**: Ray tracing performansı için RT çekirdekleri önemlidir. RTX 5090, 170 dördüncü nesil RT çekirdeğiyle liderdir, ardından RTX 6000 Ada Generation 142 üçüncü nesil çekirdekle gelir. RTX A6000 ve NVIDIA A40, her ikisi de 84 ikinci nesil RT çekirdeğine sahiptir ([Tom's Hardware RTX 5090 vs RTX 4090](https://www.tomshardware.com/reviews/nvidia-rtx-5090-vs-rtx-4090)).
+
+##### NVLink ve Bağlantı Desteği  
+NVLink, birden fazla GPU'nun birbirine bağlanmasını sağlayarak profesyonel iş akışlarında yüksek bant genişlikli veri aktarımı sunar. RTX A6000 ve NVIDIA A40, bu özelliği desteklerken, RTX 6000 Ada Generation ve RTX 5090 desteklemez. Bu, özellikle veri merkezi veya çoklu GPU kurulumları için önemli bir farktır ([TechPowerUp NVIDIA A40 Specs](https://www.techpowerup.com/gpu-specs/a40-pcie.c3700)).
+
+##### Nesil ve Mimari  
+RTX 5090, en yeni Blackwell mimarisine dayanır ve 2025'te piyasaya sürülen en ileri teknolojiyi temsil eder. RTX 6000 Ada Generation, Ada Lovelace mimarisiyle daha yeni bir profesyonel seçenektir. RTX A6000 ve NVIDIA A40 ise daha eski Ampere mimarisine dayanır, bu da performans açısından sınırlamalar getirebilir ([Wikipedia GeForce RTX 50 Series](https://en.wikipedia.org/wiki/GeForce_50_series)).
+
+##### Güç Tüketimi ve Verimlilik  
+RTX 5090, 575W ile diğerlerinden (hepsi 300W) çok daha yüksek güç tüketimine sahiptir. Bu, özellikle enerji verimliliği ve soğutma sistemleri açısından dikkate alınmalıdır. RTX 5090'nın yüksek güç tüketimi, performans avantajlarını dengelemek için önemli bir ticaret-off sunar ([PCGamesN RTX 5090 Guide](https://www.pcgamesn.com/nvidia/geforce-rtx-5090-guide)).
+
+#### Beklenmedik Detaylar  
+RTX 5090'nun 32GB ile daha az belleğe sahip olmasına rağmen, GDDR7 teknolojisi sayesinde yüksek bant genişliği sunması, özellikle oyun ve yapay zeka uygulamaları için beklenmedik bir avantaj sağlar. Bu, daha düşük bellek kapasitesinin performans üzerindeki etkisini azaltabilir ve 8K oyun gibi ileri düzey senaryolar için uygun hale getirebilir.
+
+#### Kullanım Senaryoları ve Öneriler  
+- **Profesyonel İş Akışları**: NVLink desteği ve yüksek bellek kapasitesi (48GB) nedeniyle, RTX A6000 ve NVIDIA A40, çoklu GPU kurulumları gerektiren veri merkezi veya profesyonel tasarım uygulamaları için uygundur. RTX 6000 Ada Generation, ECC desteğiyle güvenilirlik sunar ve profesyonel iş akışları için güçlü bir seçenektir.
+- **Oyun ve Yaratıcı Uygulamalar**: RTX 5090, en yüksek çekirdek sayıları ve yeni Blackwell mimarisiyle oyun ve yapay zeka odaklı uygulamalar için idealdir, ancak yüksek güç tüketimi (575W) dikkate alınmalıdır.
+- **Enerji Verimliliği**: RTX 6000, A6000 ve A40, 300W ile daha düşük güç tüketimi sunar ve enerji verimliliği açısından avantajlıdır.
+
+Bu karşılaştırma, kullanıcıların ihtiyaçlarına göre (örneğin, NVLink gereksinimi, bellek kapasitesi, güç tüketimi) en uygun GPU'yu seçmelerine yardımcı olabilir.
+
