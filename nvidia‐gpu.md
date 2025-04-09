@@ -237,6 +237,7 @@ _Not_: Hopper, tamamen veri merkezi odaklıdır; tüketici GPU’su (GeForce) ç
     -   RTX 4000 Ada
     -   RTX 3500 Ada
     -   RTX 3000 Ada
+
 _Not_: Ada Lovelace, tüketici pazarına odaklanmıştır; NVLink desteği yoktur. Harici bir NVLink Switch'iniz olsa da RTX 4090'lardan NVLink ile kümeleme yapamazsınız.
 
 | GPU Modeli | Bellek Miktarı | CUDA Çekirdekleri | Tensor Çekirdekleri | RT Çekirdekleri | NVLink Desteği | TDP (Watt) |
@@ -248,6 +249,30 @@ _Not_: Ada Lovelace, tüketici pazarına odaklanmıştır; NVLink desteği yoktu
 | RTX 3500 Ada | 16 GB GDDR6 | 4,608 | 144 (4. nesil) | 36 (3. nesil) | Yok |  130W |
 | RTX 3000 Ada | 12 GB GDDR6 | 3,072 | 96 (4. nesil) | 24 (3. nesil) | Yok |  90W |
 
+Ada Lovelace tabanlı kartlar HBM (High Bandwidth Memory) **kullanmazlar**. Bunun yerine GDDR6 veya GDDR6X bellek kullanırlar. HBM genellikle NVIDIA'nın H100/H200 gibi saf hesaplama odaklı (Hopper mimarisi) veri merkezi GPU'larında bulunur. Tabloda bellek türü ve kapasitesi belirtilmiştir. "Ada Generation" için en üst model olan RTX 6000 Ada temel alınmıştır.
+
+**Ada Lovelace Profesyonel ve Veri Merkezi GPU Karşılaştırması**
+
+| Özellik                 | NVIDIA RTX 6000 Ada Gen. | NVIDIA L4          | NVIDIA L40         | NVIDIA L40S        |
+| :---------------------- | :----------------------- | :----------------- | :----------------- | :----------------- |
+| **Hedef Kullanım** | Profesyonel İş İstasyonu | Veri Merkezi (AI Inference, Video, VDI) | Veri Merkezi (Görselleştirme, vWS, AI) | Veri Merkezi (AI Training, HPC, Grafik) |
+| **CUDA Çekirdekleri** | 18,176                   | 7,424              | 18,176             | 18,176             |
+| **Tensor Çekirdekleri** | 568 (4. Nesil)           | 232 (4. Nesil)     | 568 (4. Nesil)     | 568 (4. Nesil)     |
+| **RT Çekirdekleri** | 142 (3. Nesil)           | 58 (3. Nesil)      | 142 (3. Nesil)     | 142 (3. Nesil)     |
+| **Bellek Türü** | GDDR6 ECC                | GDDR6              | GDDR6              | GDDR6              |
+| **Bellek Kapasitesi** | 48 GB                    | 24 GB              | 48 GB              | 48 GB              |
+| **Bellek Bant Genişliği**| 960 GB/s                 | 300 GB/s           | 864 GB/s           | 864 GB/s           |
+| **NVLink Desteği** | Evet (2 kart arası köprü ile, 100 GB/s) | Hayır              | Hayır              | Hayır              |
+| **Maks. Güç Tüketimi (TDP/TGP)** | 300 W                    | 72 W               | 300 W              | 350 W              |
+| **Form Faktörü** | Tam Boyutlu (Çift Slot)  | Düşük Profil (Tek Slot) | Tam Boyutlu (Çift Slot) | Tam Boyutlu (Çift Slot) |
+
+**Özet ve Açıklamalar:**
+
+* **CUDA, Tensor, RT Çekirdekleri:** L40, L40S ve RTX 6000 Ada, aynı temel AD102 yongasını kullandıkları için aynı sayıda çekirdeğe sahiptir. L4 ise daha küçük AD104 yongasını kullanır ve bu nedenle daha az çekirdeğe sahiptir.
+* **Bellek:** Hepsi GDDR6 bellek kullanır ancak kapasiteler ve bant genişlikleri farklıdır. L4, daha düşük güç tüketimi ve farklı hedef kitle nedeniyle daha az belleğe ve bant genişliğine sahiptir.
+* **NVLink:** Yalnızca iş istasyonu odaklı RTX 6000 Ada, iki kartı doğrudan bağlayarak bellek havuzunu ve performansı artırmak için NVLink köprüsünü destekler. Veri merkezi odaklı L-serisi kartlarda bu özellik yoktur (PCIe üzerinden iletişim kurarlar).
+* **Güç Tüketimi (TDP):** L4, düşük profili ve çıkarım odaklı yapısıyla son derece düşük bir TDP'ye sahiptir. L40 ve RTX 6000 Ada benzer TDP'ye sahipken, L40S daha yüksek performans (özellikle AI eğitimi ve HPC için daha yüksek saat hızları) sunmak üzere biraz daha yüksek (350W) bir TDP ile gelir.
+* **Kullanım Alanları:** RTX 6000 Ada en üst düzey iş istasyonları için tasarlanmıştır. L4, düşük güçte yüksek yoğunluklu çıkarım ve video işleme için idealdir. L40, veri merkezinde grafik ağırlıklı işler ve genel amaçlı AI için çok yönlü bir seçenekken, L40S, L40'ın yeteneklerini daha yüksek hesaplama performansı ve özellikle AI eğitimi/HPC odaklı olarak geliştirir.
 
 * * *
 
@@ -278,34 +303,6 @@ _Not_: Blackwell da veri merkezi odaklıdır; tüketici modelleri henüz açıkl
 -   **Ada Lovelace**: Güncel tüketici mimarisi, oyun ve içerik oluşturma için.
 
 Her mimari, NVIDIA’nın o dönemdeki teknolojik hedeflerini yansıtır. Örneğin, Pascal enerji verimliliğine odaklanırken, Volta Tensor çekirdekleriyle AI’yı başlattı, Hopper ve Blackwell ise büyük dil modelleri gibi devasa iş yüklerini hedefliyor.
-
-
-### Ada Lovelace
-
-**Önemli Not:** Bu Ada Lovelace tabanlı kartlar HBM (High Bandwidth Memory) **kullanmazlar**. Bunun yerine GDDR6 veya GDDR6X bellek kullanırlar. HBM genellikle NVIDIA'nın H100/H200 gibi saf hesaplama odaklı (Hopper mimarisi) veri merkezi GPU'larında bulunur. Tabloda bellek türü ve kapasitesi belirtilmiştir. "Ada Generation" için en üst model olan RTX 6000 Ada temel alınmıştır.
-
-**Ada Lovelace Profesyonel ve Veri Merkezi GPU Karşılaştırması**
-
-| Özellik                 | NVIDIA RTX 6000 Ada Gen. | NVIDIA L4          | NVIDIA L40         | NVIDIA L40S        |
-| :---------------------- | :----------------------- | :----------------- | :----------------- | :----------------- |
-| **Hedef Kullanım** | Profesyonel İş İstasyonu | Veri Merkezi (AI Inference, Video, VDI) | Veri Merkezi (Görselleştirme, vWS, AI) | Veri Merkezi (AI Training, HPC, Grafik) |
-| **CUDA Çekirdekleri** | 18,176                   | 7,424              | 18,176             | 18,176             |
-| **Tensor Çekirdekleri** | 568 (4. Nesil)           | 232 (4. Nesil)     | 568 (4. Nesil)     | 568 (4. Nesil)     |
-| **RT Çekirdekleri** | 142 (3. Nesil)           | 58 (3. Nesil)      | 142 (3. Nesil)     | 142 (3. Nesil)     |
-| **Bellek Türü** | GDDR6 ECC                | GDDR6              | GDDR6              | GDDR6              |
-| **Bellek Kapasitesi** | 48 GB                    | 24 GB              | 48 GB              | 48 GB              |
-| **Bellek Bant Genişliği**| 960 GB/s                 | 300 GB/s           | 864 GB/s           | 864 GB/s           |
-| **NVLink Desteği** | Evet (2 kart arası köprü ile, 100 GB/s) | Hayır              | Hayır              | Hayır              |
-| **Maks. Güç Tüketimi (TDP/TGP)** | 300 W                    | 72 W               | 300 W              | 350 W              |
-| **Form Faktörü** | Tam Boyutlu (Çift Slot)  | Düşük Profil (Tek Slot) | Tam Boyutlu (Çift Slot) | Tam Boyutlu (Çift Slot) |
-
-**Özet ve Açıklamalar:**
-
-* **CUDA, Tensor, RT Çekirdekleri:** L40, L40S ve RTX 6000 Ada, aynı temel AD102 yongasını kullandıkları için aynı sayıda çekirdeğe sahiptir. L4 ise daha küçük AD104 yongasını kullanır ve bu nedenle daha az çekirdeğe sahiptir.
-* **Bellek:** Hepsi GDDR6 bellek kullanır ancak kapasiteler ve bant genişlikleri farklıdır. L4, daha düşük güç tüketimi ve farklı hedef kitle nedeniyle daha az belleğe ve bant genişliğine sahiptir.
-* **NVLink:** Yalnızca iş istasyonu odaklı RTX 6000 Ada, iki kartı doğrudan bağlayarak bellek havuzunu ve performansı artırmak için NVLink köprüsünü destekler. Veri merkezi odaklı L-serisi kartlarda bu özellik yoktur (PCIe üzerinden iletişim kurarlar).
-* **Güç Tüketimi (TDP):** L4, düşük profili ve çıkarım odaklı yapısıyla son derece düşük bir TDP'ye sahiptir. L40 ve RTX 6000 Ada benzer TDP'ye sahipken, L40S daha yüksek performans (özellikle AI eğitimi ve HPC için daha yüksek saat hızları) sunmak üzere biraz daha yüksek (350W) bir TDP ile gelir.
-* **Kullanım Alanları:** RTX 6000 Ada en üst düzey iş istasyonları için tasarlanmıştır. L4, düşük güçte yüksek yoğunluklu çıkarım ve video işleme için idealdir. L40, veri merkezinde grafik ağırlıklı işler ve genel amaçlı AI için çok yönlü bir seçenekken, L40S, L40'ın yeteneklerini daha yüksek hesaplama performansı ve özellikle AI eğitimi/HPC odaklı olarak geliştirir.
 
 
 ## MERAK EDILENLER
