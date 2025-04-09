@@ -228,8 +228,24 @@ _Not_: Hopper, tamamen veri merkezi odaklıdır; tüketici GPU’su (GeForce) ç
     -   RTX 4060 Ti (AD106)
     -   RTX 4060 (AD107)
     -   RTX 4050 (AD107, yalnızca dizüstü bilgisayarlarda)
-
+-   **Profesyonel/Veri Merkezi**:
+    -   RTX 6000 Ada
+    -   RTX 5000 Ada
+    -   RTX 4500 Ada
+    -   RTX 4000 Ada
+    -   RTX 3500 Ada
+    -   RTX 3000 Ada
 _Not_: Ada Lovelace, tüketici pazarına odaklanmıştır; NVLink desteği yoktur. Harici bir NVLink Switch'iniz olsa da RTX 4090'lardan NVLink ile kümeleme yapamazsınız.
+
+| GPU Modeli | Bellek Miktarı | CUDA Çekirdekleri | Tensor Çekirdekleri | RT Çekirdekleri | NVLink Desteği | TDP (Watt) |
+|------------|----------------|-------------------|---------------------|-----------------|----------------|------------|
+| RTX 6000 Ada | 48 GB GDDR6 | 18,176 | 568 (4. nesil) | 142 (3. nesil) | Var (3. nesil, 2 adet) |  300W |
+| RTX 5000 Ada | 32 GB GDDR6 | 12,800 | 400 (4. nesil) | 100 (3. nesil) | Var (3. nesil, 2 adet) |  250W |
+| RTX 4500 Ada | 24 GB GDDR6 | 7,168 | 224 (4. nesil) | 56 (3. nesil) | Var (3. nesil, 2 adet) |  200W |
+| RTX 4000 Ada | 20 GB GDDR6 | 6,144 | 192 (4. nesil) | 48 (3. nesil) | Yok |  150W |
+| RTX 3500 Ada | 16 GB GDDR6 | 4,608 | 144 (4. nesil) | 36 (3. nesil) | Yok |  130W |
+| RTX 3000 Ada | 12 GB GDDR6 | 3,072 | 96 (4. nesil) | 24 (3. nesil) | Yok |  90W |
+
 
 * * *
 
