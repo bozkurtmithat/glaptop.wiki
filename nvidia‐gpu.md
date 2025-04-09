@@ -125,6 +125,21 @@ _Not_: Volta, daha çok profesyonel ve veri merkezi pazarına odaklandı; tüket
     -   Quadro RTX 5000 (TU104)
     -   Quadro RTX 4000 (TU106)
 
+
+Nvidia Turing mimarisindeki profesyonel GPU'ların karşılaştırmalı tablosu:
+
+GPU Modeli | Bellek Miktarı | CUDA Çekirdekleri | Tensor Çekirdekleri | RT Çekirdekleri | NVLink Desteği | Nesil | TDP (Watt)
+-- | -- | -- | -- | -- | -- | -- | --
+Quadro RTX 8000 | 48 GB GDDR6 | 4,608 | 576 | 72 | Var (2 adet) | Turing (TU102) | 295W
+Quadro RTX 6000 | 24 GB GDDR6 | 4,608 | 576 | 72 | Var (2 adet) | Turing (TU102) | 295W
+Quadro RTX 5000 | 16 GB GDDR6 | 3,072 | 384 | 48 | Var (2 adet) | Turing (TU104) | 265W
+Quadro RTX 4000 | 8 GB GDDR6 | 2,304 | 288 | 36 | Yok | Turing (TU106) | 160W
+Quadro RTX 3000 | 6 GB GDDR6 | 1,920 | 240 | 30 | Yok | Turing (TU106) | 80W
+Tesla T4 | 16 GB GDDR6 | 2,560 | 320 | 40 | Yok | Turing (TU104) | 70W
+
+
+Quadro RTX serisindeki üst modeller daha fazla bellek, CUDA çekirdeği ve daha yüksek performans sunarken, daha yüksek güç tüketimine sahiptir. Tesla T4 ise veri merkezi ve yapay zeka uygulamaları için optimize edilmiş, daha düşük güç tüketimi olan bir modeldir.
+
 * * *
 
 ### 4\. Ampere Mimari (2020)
