@@ -167,27 +167,29 @@ Quadro RTX serisindeki üst modeller daha fazla bellek, CUDA çekirdeği ve daha
     -   Quadro A5000 (GA102)
     -   Quadro A4000 (GA104)
 
+NVIDIA Ampere mimarisindeki profesyonel GPU'ların karşılaştırmalı tablosu:
 
-Aşağıda, NVIDIA Ampere mimarisine dayalı GPU modellerinin teknik özelliklerini (bellek, Tensor çekirdekleri, CUDA çekirdekleri, RT çekirdekleri, NVLink desteği ve HBM) karşılaştıran bir tablo yer alıyor:
+| GPU Modeli | Bellek Miktarı | CUDA Çekirdekleri | Tensor Çekirdekleri | RT Çekirdekleri | NVLink Desteği | Nesil | TDP (Watt) |
+|------------|----------------|-------------------|---------------------|-----------------|----------------|-------|------------|
+| RTX A6000 | 48 GB GDDR6 | 10,752 | 336 (3. nesil) | 84 (2. nesil) | Var (3. nesil, 2 adet) | Ampere (GA102) | 300W |
+| RTX A5000 | 24 GB GDDR6 | 8,192 | 256 (3. nesil) | 64 (2. nesil) | Var (3. nesil, 2 adet) | Ampere (GA102) | 230W |
+| RTX A4500 | 20 GB GDDR6 | 7,168 | 224 (3. nesil) | 56 (2. nesil) | Var (3. nesil, 2 adet) | Ampere (GA102) | 200W |
+| RTX A4000 | 16 GB GDDR6 | 6,144 | 192 (3. nesil) | 48 (2. nesil) | Yok | Ampere (GA104) | 140W |
+| RTX A2000 | 12 GB GDDR6 | 3,328 | 104 (3. nesil) | 26 (2. nesil) | Yok | Ampere (GA106) | 70W |
+| A100 | 40/80 GB HBM2e | 6,912 | 432 (3. nesil) | Yok | Var (3. nesil, 4 adet) | Ampere (GA100) | 250-400W |
+| A40 | 48 GB GDDR6 | 10,752 | 336 (3. nesil) | 84 (2. nesil) | Var (3. nesil, 2 adet) | Ampere (GA102) | 300W |
+| A30 | 24 GB HBM2 | 3,584 | 224 (3. nesil) | Yok | Var (3. nesil, 2 adet) | Ampere (GA100) | 165W |
+| A10 | 24 GB GDDR6 | 9,216 | 288 (3. nesil) | 72 (2. nesil) | Yok | Ampere (GA102) | 150W |
+| A16 | 16 GB GDDR6 (4x4GB) | 2,560 (4x640) | 80 (3. nesil) | 20 (2. nesil) | Yok | Ampere (GA107) | 250W |
 
-| **Model**      | **Bellek**                     | **Tensor Çekirdekleri** | **CUDA Çekirdekleri** | **RT Çekirdekleri** | **NVLink Desteği**         | **HBM** |
-|----------------|--------------------------------|-------------------------|-----------------------|---------------------|---------------------------|---------|
-| **A100**       | 40 GB / 80 GB HBM2e <br> (1.555-2.039 GB/sn) | 432 (3. nesil)         | 6.912 (FP32)          | Yok                 | 3. nesil (600 GB/sn)      | Evet    |
-| **RTX 3090**   | 24 GB GDDR6X <br> (936 GB/sn)  | 328 (3. nesil)         | 10.496 (FP32)         | 82 (2. nesil)       | 3. nesil (112 GB/sn, SLI) | Hayır   |
-| **RTX 3080**   | 10 GB GDDR6X <br> (760 GB/sn)  | 272 (3. nesil)         | 8.704 (FP32)          | 68 (2. nesil)       | Yok                       | Hayır   |
-| **RTX 3070**   | 8 GB GDDR6 <br> (448 GB/sn)    | 184 (3. nesil)         | 5.888 (FP32)          | 46 (2. nesil)       | Yok                       | Hayır   |
-| **RTX A6000**  | 48 GB GDDR6 (ECC) <br> (768 GB/sn) | 336 (3. nesil)     | 10.752 (FP32)         | 84 (2. nesil)       | 3. nesil (112 GB/sn)      | Hayır   |
-| **A40**        | 48 GB GDDR6 (ECC) <br> (696 GB/sn) | 336 (3. nesil)     | 10.752 (FP32)         | 84 (2. nesil)       | 3. nesil (112 GB/sn)      | Hayır   |
+Ampere mimarisi, önceki Turing'e göre önemli iyileştirmeler sunmaktadır. Bu tablodaki GPU'lar:
 
----
+- 3. nesil Tensor çekirdekleri ile gelişmiş AI performansı
+- 2. nesil RT çekirdekleri ile daha iyi ışın izleme
+- A serisi veri merkezi GPU'larında yüksek HBM2/HBM2e bellek seçenekleri
+- RTX A serisi iş istasyonu GPU'larında GDDR6 bellek
 
-### Tablo Açıklamaları
-- **Bellek**: Bellek miktarı ve türü ile bant genişliği belirtilmiştir. HBM2e yalnızca A100’de kullanılır.
-- **Tensor Çekirdekleri**: 3. nesil Tensor Çekirdekleri tüm modellerde bulunur; sayı modele göre değişir.
-- **CUDA Çekirdekleri**: FP32 performansını gösteren çekirdek sayısıdır.
-- **RT Çekirdekleri**: Ray tracing desteği olan modellerde 2. nesil RT çekirdekleri bulunur; A100’de yoktur.
-- **NVLink Desteği**: 3. nesil NVLink’in bant genişliği ve kullanım amacı (örn. SLI) belirtilmiştir.
-- **HBM**: Yüksek Bant Genişlikli Bellek kullanımı yalnızca A100 için geçerlidir.
+A100 ve A30 gibi veri merkezi modelleri özellikle yapay zeka ve yüksek performanslı hesaplama için optimize edilmiştir ve RT çekirdekleri içermez, bunun yerine daha fazla bilimsel hesaplama kapasitesine sahiptir.
 
 * * *
 
