@@ -1,5 +1,29 @@
 #Kubernetes Notes 
 
+## export config
+```sh
+alias k-cloud='export KUBECONFIG=/mylinuz/kubernetes-works/kubernetes-rke-configs/cloud/kube_config_cluster.yml'
+```
+```sh
+#profili aktifle
+k-cloud
+
+#ilk komutu çalıştır.
+kubectl get pods -A
+```
+
+## tail pod logs
+
+```sh
+kubectl get pods -A | grep POD_NAME | grep Running| awk '{print "kubectl logs --tail=200 -f "$2" -n "$1" &"}'
+```
+
+## ssh to pod
+
+```sh
+kubectl get pods -A | grep POD_NAME | grep Running| awk '{print "kubectl exec --stdin --tty  -n "$1" "$2"   -- /bin/sh"}'
+```
+
 ## list network connections belonging to the process
 ```sh
 cat << 'EOF' > nc.sh
@@ -59,4 +83,24 @@ done
 EOF
 
 chmod 777 nc.sh
+```
+
+## restart pod
+
+**Eğer Pod bir Deployment tarafından yönetiliyorsa önerilen yöntem:**
+
+```sh
+kubectl rollout restart deployment <deployment-adı> -n <namespace>
+```
+**Eğer Pod bir Deployment, StatefulSet veya DaemonSet altında çalışıyorsa:**
+
+```sh
+kubectl delete pod <pod-adı> -n <namespace>
+```
+
+**Label / Annotation Patch ile Trigger Et**
+
+```sh
+kubectl patch deployment <deployment-adı> -n <namespace> -p \
+  "{\"spec\":{\"template\":{\"metadata\":{\"annotations\":{\"restarted-at\":\"$(date +%s)\"}}}}}"
 ```
