@@ -1,5 +1,29 @@
 #Kubernetes Notes 
 
+## oto ssh
+```sh
+ssh-keygen -t rsa -b 4096
+ssh-copy-id hedef_makine_ip
+
+#Hedef makinede, ~/.ssh dizininin izinleri 700, authorized_keys dosyasının izinleri ise 600 olmalıdır:
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+
+#Hedef makinede SSH servisinin anahtar tabanlı kimlik doğrulamayı desteklediğinden emin olun.
+# /etc/ssh/sshd_config dosyasında aşağıdaki özellikler ayarlı olmalıdır.
+PubkeyAuthentication yes
+AuthorizedKeysFile .ssh/authorized_keys
+
+#değilse ayarlayın ve sshd servisini restart edin.
+#sudo systemctl restart sshd
+
+#Hedef makinede SELinux etkinse, authorized_keys dosyasının bağlamını düzeltmek gerekebilir:
+restorecon -R -v ~/.ssh
+
+#hala şifre soruyorsa authorized_keys dosyasındaki birden fazla kayıt olabilir. Silip adımları tekrar yapın. 
+```
+
+
 ## export config
 ```sh
 alias k-cloud='export KUBECONFIG=/mylinuz/kubernetes-works/kubernetes-rke-configs/cloud/kube_config_cluster.yml'
