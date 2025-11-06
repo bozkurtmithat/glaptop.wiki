@@ -44,3 +44,92 @@ fi
 echo "Ozel anahtar uzak sunucuya kopyalaniyor..."
 ssh-copy-id "${1}"
 ```
+---
+## RHEL "locale" Ayarları
+
+1. Kurulu yerel ayarları (locales) görüntüleme
+```bash
+locale -a
+
+#tr_TR
+#tr_TR.iso8859-9
+#tr_TR.utf8
+
+# tr_TR eski stildir ya tr_TR.ISO-8859-1 ya da tr_TR.ISO-8859-9 (Latin-5) tekabül eder.
+# hangisine tekabül ettiğini bulmak için
+
+locale charmap
+#ISO-8859-9
+```
+
+2. Mevcut sistem locale ayarını görüntüleme
+```bash
+localectl
+#System Locale: LANG=tr_TR.UTF-8
+#VC Keymap: trq
+#X11 Layout: tr
+
+echo $LANG
+#tr_TR
+
+locale
+#LANG=tr_TR.ISO-8859-9
+#LC_CTYPE="tr_TR.ISO-8859-9"
+#LC_NUMERIC="tr_TR.ISO-8859-9"
+#LC_TIME="tr_TR.ISO-8859-9"
+#LC_COLLATE="tr_TR.ISO-8859-9"
+#LC_MONETARY="tr_TR.ISO-8859-9"
+#LC_MESSAGES="tr_TR.ISO-8859-9"
+#LC_PAPER="tr_TR.ISO-8859-9"
+#LC_NAME="tr_TR.ISO-8859-9"
+#LC_ADDRESS="tr_TR.ISO-8859-9"
+#LC_TELEPHONE="tr_TR.ISO-8859-9"
+#LC_MEASUREMENT="tr_TR.ISO-8859-9"
+#LC_IDENTIFICATION="tr_TR.ISO-8859-9"
+#LC_ALL=
+```
+
+|Değişken|Açıklama|
+|---|---|
+|**LANG**| Tüm locale kategorileri için varsayılan ayar. Diğerleri özel olarak set edilmemişse bunu kullanır.|
+|**LC_CTYPE**| Karakter sınıflandırması ve büyük/küçük harf dönüşümleri. Örn: ç, ı, ş gibi karakterlerin tanınması.|
+|**LC_NUMERIC**| Ondalık ve binlik sayı ayırıcıları. Örn: 1.000,50 mi 1,000.50 mi?|
+|**LC_TIME**| Tarih ve saat biçimleri. Gün adları, ay adları, sıralama.|
+|**LC_COLLATE**| Karşılaştırma ve sıralama düzeni. Örn: ç harfi c’den sonra mı gelir?|
+|**LC_MONETARY**| Para biçimi. Para birimi simgeleri, ayırıcılar vs.|
+|**LC_MESSAGES**| Sistem mesajlarının dili. Hatalar, menüler, uyarılar vs.|
+|**LC_PAPER**| Kağıt boyutu. Örn: A4 mü Letter mı?|
+|**LC_NAME**| Kişi adlarının gösterimi (sıralama, yazım şekli).|
+|**LC_ADDRESS**| Adres yazım biçimi.|
+|**LC_TELEPHONE**| Telefon numarası biçimi.|
+|**LC_MEASUREMENT**| Ölçü birimi sistemi. Örn: Metrik mi, imperial mi?|
+|**LC_IDENTIFICATION**| Locale tanımı ile ilgili meta bilgiler. Genellikle kullanılmaz.|
+
+
+3. Dil paketlerinin kurulu olup olmadığını kontrol etme
+```bash
+rpm -qa | grep langpack
+
+#glibc-langpack-en-2.28-127.el8_3.2.x86_64
+#glibc-langpack-tr-2.28-127.el8_3.2.x86_64
+#langpacks-tr-1.0-12.el8.noarch
+#langpacks-en-1.0-12.el8.noarch
+```
+
+4. Eksik dil paketini kurma
+```bash
+sudo dnf install glibc-langpack-tr
+```
+
+5. Dili sistem seviyesi kalıcı değiştirme
+```bash
+/etc/locale.conf
+```
+
+6. Kullanıcı bazlı değiştirme
+
+`~/.bashrc` ya da `~/.profile` (kullanıcı özelinde)
+
+***
+
+AAAaaa
