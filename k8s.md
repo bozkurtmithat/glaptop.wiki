@@ -129,7 +129,8 @@ kubectl patch deployment <deployment-adı> -n <namespace> -p \
   "{\"spec\":{\"template\":{\"metadata\":{\"annotations\":{\"restarted-at\":\"$(date +%s)\"}}}}}"
 ```
 
-** Bir dosyayı verilen dizinde ve dizindeki Jar içinde arama
+## Bir dosyayı verilen dizinde ve dizindeki Jar içinde arama
+
 ```sh
 #!/bin/sh
 # ─────────────────────────────────────────────────────────────
