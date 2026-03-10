@@ -128,3 +128,92 @@ kubectl delete pod <pod-adı> -n <namespace>
 kubectl patch deployment <deployment-adı> -n <namespace> -p \
   "{\"spec\":{\"template\":{\"metadata\":{\"annotations\":{\"restarted-at\":\"$(date +%s)\"}}}}}"
 ```
+
+** Bir dosyayı verilen dizinde ve dizindeki Jar içinde arama
+```sh
+#!/bin/sh
+# ─────────────────────────────────────────────────────────────
+# Kullanım: ./search_in_dir_and_jars.sh <aranacak_dosya> <dizin>
+# Örnek   : ./search_in_dir_and_jars.sh MyClass.class /opt/app
+# ─────────────────────────────────────────────────────────────
+
+TARGET="$1"
+SEARCH_DIR="$2"
+
+# ── Argüman kontrolü ─────────────────────────────────────────
+if [ -z "$TARGET" ] || [ -z "$SEARCH_DIR" ]; then
+    echo "Kullanim: $0 <aranacak_dosya_adi> <dizin>"
+    echo "Ornek   : $0 MyClass.class /opt/app"
+    exit 1
+fi
+
+if [ ! -d "$SEARCH_DIR" ]; then
+    echo "HATA: '$SEARCH_DIR' dizini bulunamadi."
+    exit 1
+fi
+
+FOUND=0
+
+echo ""
+echo "══════════════════════════════════════════════════════"
+echo "  Aranan  : $TARGET"
+echo "  Dizin   : $SEARCH_DIR"
+echo "══════════════════════════════════════════════════════"
+
+# ── 1) Dizin içinde doğrudan dosya ara (find — tüm imajlarda mevcut) ──
+echo ""
+echo "[ Dosya Sistemi Taraması ]"
+find "$SEARCH_DIR" -name "$TARGET" 2>/dev/null | while IFS= read -r match; do
+    echo "  [BULUNDU] $match"
+    FOUND=1
+done
+
+# find bir alt-shell'de çalıştığından FOUND değişkeni etkilenmiyor;
+# ayrı bir bayrak dosyası kullanıyoruz.
+TMPFLAG=$(mktemp 2>/dev/null || echo "/tmp/_search_flag_$$")
+: > "$TMPFLAG"   # sıfırla
+
+find "$SEARCH_DIR" -name "$TARGET" 2>/dev/null | while IFS= read -r match; do
+    echo "  [BULUNDU] $match"
+    echo "1" >> "$TMPFLAG"
+done
+
+# ── 2) JAR dosyalarının içini tara ───────────────────────────
+echo ""
+echo "[ JAR İçi Tarama ]"
+
+# unzip -l  →  çoğu base imajda (debian/alpine/ubi) bulunur
+# jar tf    →  JDK varsa kullanılabilir (fallback)
+find "$SEARCH_DIR" -name "*.jar" 2>/dev/null | while IFS= read -r jar; do
+    # önce unzip dene, yoksa jar komutunu dene
+    if command -v unzip > /dev/null 2>&1; then
+        result=$(unzip -l "$jar" 2>/dev/null | awk '{print $NF}' | grep -F "$TARGET")
+    elif command -v jar > /dev/null 2>&1; then
+        result=$(jar tf "$jar" 2>/dev/null | grep -F "$TARGET")
+    else
+        echo "  [UYARI] unzip ve jar komutu bulunamadi, JAR taraması atlanıyor: $jar"
+        continue
+    fi
+
+    if [ -n "$result" ]; then
+        echo "  [BULUNDU] JAR: $jar"
+        echo "$result" | while IFS= read -r entry; do
+            echo "            └─ $entry"
+        done
+        echo "1" >> "$TMPFLAG"
+    fi
+done
+
+# ── Sonuç özeti ───────────────────────────────────────────────
+echo ""
+echo "══════════════════════════════════════════════════════"
+if [ -s "$TMPFLAG" ]; then
+    echo "  SONUÇ : '$TARGET' bulundu."
+else
+    echo "  SONUÇ : '$TARGET' hiçbir yerde bulunamadi."
+fi
+echo "══════════════════════════════════════════════════════"
+echo ""
+
+rm -f "$TMPFLAG"
+```
