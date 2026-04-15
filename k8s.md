@@ -83,7 +83,24 @@ for PROTO in tcp tcp6 udp udp6; do
         echo "$MATCH" | while read -r LINE; do
             LADDR=$(echo $LINE | awk '{print $2}')
             RADDR=$(echo $LINE | awk '{print $3}')
-            STATE=$(echo $LINE | awk '{print $4}')
+            STATE_HEX=$(echo $LINE | awk '{print $4}')
+ 
+            # Script içinde STATE satırının yerine bunu koy
+            case $STATE_HEX in
+               01) STATE_NAME="ESTABLISHED" ;;
+               02) STATE_NAME="SYN_SENT" ;;
+               03) STATE_NAME="SYN_RECV" ;;
+               04) STATE_NAME="FIN_WAIT1" ;;
+               05) STATE_NAME="FIN_WAIT2" ;;
+               06) STATE_NAME="TIME_WAIT" ;;
+               07) STATE_NAME="CLOSE" ;;
+               08) STATE_NAME="CLOSE_WAIT" ;;
+               09) STATE_NAME="LAST_ACK" ;;
+               0A|0a) STATE_NAME="LISTEN" ;;
+               0B|0b) STATE_NAME="CLOSING" ;;
+               0C|0c) STATE_NAME="NEW_SYN_RECV" ;;
+               *) STATE_NAME="UNKNOWN($STATE_HEX)" ;;
+            esac
 
             LIP_HEX=${LADDR%:*}
             LPORT_HEX=${LADDR#*:}
@@ -99,7 +116,7 @@ for PROTO in tcp tcp6 udp udp6; do
             RIP=$(IP4 $RIP_HEX)
             RPORT=$((16#$RPORT_HEX))
 
-            echo "Local : $LIP:$LPORT <--> Remote: $RIP:$RPORT State: $STATE"
+            echo "Local : $LIP:$LPORT <--> Remote: $RIP:$RPORT   State: $STATE_HEX ($STATE_NAME)"
         done
     done
     echo ""
