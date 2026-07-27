@@ -235,3 +235,38 @@ echo ""
 
 rm -f "$TMPFLAG"
 ```
+---
+## dig/nslookup
+
+```sh
+cat << 'EOF' > dig.sh
+#!/bin/sh
+
+# Kullanım: ./dns-check.sh <hostname>
+# Örnek:   ./dns-check.sh kubernetes.default.svc.cluster.local
+
+TARGET="${1:-kubernetes.default.svc.cluster.local}"
+
+echo "=========================================="
+echo "DNS Sorgusu Atılan Ad: $TARGET"
+echo "=========================================="
+
+# 1. /etc/resolv.conf Yapılandırmasını Göster
+echo "[+] /etc/resolv.conf Yapısı:"
+cat /etc/resolv.conf | grep -E "nameserver|search|options"
+echo ""
+
+# 2. getent hosts ile IP Çözümlemesi
+echo "[+] DNS Çözümleme Sonucu (IPv4/IPv6):"
+RESULT=$(getent hosts "$TARGET")
+
+if [ -n "$RESULT" ]; then
+    echo "$RESULT" | while read -r ip host; do
+        echo " -> IP: $ip  <==>  Host: $host"
+    done
+else
+    echo " [!] HATA: '$TARGET' adresi çözümlenemedi!"
+    exit 1
+fi
+EOF
+```
