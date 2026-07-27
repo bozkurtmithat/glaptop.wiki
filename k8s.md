@@ -242,31 +242,56 @@ rm -f "$TMPFLAG"
 cat << 'EOF' > dig.sh
 #!/bin/sh
 
-# Kullanım: ./dns-check.sh <hostname>
-# Örnek:   ./dns-check.sh kubernetes.default.svc.cluster.local
-
+# Kullanım: ./dns-check.sh www.google.com
 TARGET="${1:-kubernetes.default.svc.cluster.local}"
 
 echo "=========================================="
-echo "DNS Sorgusu Atılan Ad: $TARGET"
+echo " DNS & Hosts Kontrolü: $TARGET"
 echo "=========================================="
 
-# 1. /etc/resolv.conf Yapılandırmasını Göster
-echo "[+] /etc/resolv.conf Yapısı:"
-cat /etc/resolv.conf | grep -E "nameserver|search|options"
+# 1. /etc/hosts Dosyası Kontrolü
+HOSTS_MATCH=$(grep -w "$TARGET" /etc/hosts | grep -v '^#')
+
+FOUND_IN_HOSTS=0
+
+if [ -n "$HOSTS_MATCH" ]; then
+    echo "[+] /etc/hosts dosyasında kayıt BULUNDU:"
+    echo "$HOSTS_MATCH" | while read -r ip names; do
+        case "$ip" in
+            *:*) echo " -> [etc] [IPv6] : $ip" ;;
+            *)   echo " -> [etc] [IPv4] : $ip" ;;
+        esac
+    done
+    FOUND_IN_HOSTS=1
+else
+    echo "[-] /etc/hosts dosyasında kayıt bulunamadı."
+fi
+
 echo ""
 
-# 2. getent hosts ile IP Çözümlemesi
-echo "[+] DNS Çözümleme Sonucu (IPv4/IPv6):"
-RESULT=$(getent hosts "$TARGET")
+# 2. DNS (getent ahosts) Kontrolü
+echo "[+] Sistem/DNS Çözümleme Sonucu:"
+ALL_IPS=$(getent ahosts "$TARGET" | awk '{print $1}' | sort -u)
 
-if [ -n "$RESULT" ]; then
-    echo "$RESULT" | while read -r ip host; do
-        echo " -> IP: $ip  <==>  Host: $host"
-    done
+if [ -z "$ALL_IPS" ]; then
+    if [ "$FOUND_IN_HOSTS" -eq 0 ]; then
+        echo " [!] HATA: '$TARGET' ne /etc/hosts ne de DNS üzerinde çözümlenemedi!"
+        exit 1
+    fi
 else
-    echo " [!] HATA: '$TARGET' adresi çözümlenemedi!"
-    exit 1
+    echo "$ALL_IPS" | while read -r ip; do
+        # Eğer IP zaten hosts dosyasında tanımlıysa etiketle, değilse [dns] yaz
+        if echo "$HOSTS_MATCH" | grep -q "$ip"; then
+            TAG="[etc]"
+        else
+            TAG="[dns]"
+        fi
+
+        case "$ip" in
+            *:*) echo " -> $TAG [IPv6] : $ip" ;;
+            *)   echo " -> $TAG [IPv4] : $ip" ;;
+        esac
+    done
 fi
 EOF
 ```
